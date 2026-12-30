@@ -4,6 +4,25 @@ A green-reading caddie web app: triangle putt reads, a break calculator, a
 double-breaker mode, and a putting scorecard with round insights. Runs entirely
 in the browser — no backend, data is stored locally on the device.
 
+## iPhone beta branch
+
+On `ios-beta`, open `index.html` for the reviewed Quick Read and Practice build.
+Use **New putt** to clear the read while keeping green conditions. Confirm an
+aim spot before recording the start line and finish in the Practice log.
+
+**Open classic scorecard and double breakers** leads to `legacy-scorecard.html`,
+where existing round data and the original export format are still available.
+Practice logs use separate browser storage and are not inputs to the classic
+calibration tool.
+
+Run `python3 -m http.server 8080` from this folder for a local browser preview.
+Visit `http://localhost:8080/` before switching offline to test the cached app.
+On an iPhone, serve the branch at an HTTPS URL for Home Screen installation.
+The production Pages branch can remain `main` while this work is reviewed.
+
+This branch is the web baseline for packaging. It has no Xcode project,
+App Store signing configuration, or TestFlight build yet.
+
 ## Files
 
 | File | What it is |

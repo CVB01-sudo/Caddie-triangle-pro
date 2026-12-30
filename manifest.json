@@ -1,13 +1,13 @@
 {
   "name": "Caddie Triangle Pro",
   "short_name": "Caddie Pro",
-  "description": "Green-reading caddie: triangle putt reads, break calculator, and putting scorecard.",
+  "description": "Read putts, practice finding the fall line, and record your results.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0a0e13",
-  "theme_color": "#0a0e13",
+  "background_color": "#eee9df",
+  "theme_color": "#f8f3e7",
   "icons": [
     {
       "src": "./icon-192.png",

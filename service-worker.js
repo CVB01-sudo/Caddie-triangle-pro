@@ -1,14 +1,16 @@
 // Caddie Triangle Pro — service worker
 // App-shell precache + runtime caching so the app installs and works offline.
 // Bump CACHE_VERSION whenever the precached assets change to force an update.
-const CACHE_VERSION = 'caddie-pro-v3';
-const RUNTIME_CACHE = 'caddie-pro-runtime-v3';
+const CACHE_VERSION = 'caddie-pro-beta-shell-v1';
+const RUNTIME_CACHE = 'caddie-pro-beta-runtime-v1';
 
 // Paths are relative to the service worker's scope (this folder), so it works
 // both locally and under the GitHub Pages subpath.
 const APP_SHELL = [
   './',
   './index.html',
+  './legacy-scorecard.html',
+  './register-service-worker.js',
   './styles.css',
   './app.js',
   './manifest.json',
@@ -30,7 +32,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((k) => k !== CACHE_VERSION && k !== RUNTIME_CACHE)
+        keys.filter((k) => k.startsWith('caddie-pro-') && k !== CACHE_VERSION && k !== RUNTIME_CACHE)
             .map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
@@ -44,7 +46,7 @@ self.addEventListener('fetch', (event) => {
   // Navigation requests: try network, fall back to cached shell (offline).
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req).catch(() => caches.match('./index.html'))
+      fetch(req).catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || Response.error()))
     );
     return;
   }

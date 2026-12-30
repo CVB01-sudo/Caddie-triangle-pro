@@ -1,385 +1,987 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
-<title>Caddie Triangle Pro</title>
-
-<!-- PWA -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0a0e13">
-<link rel="icon" href="favicon.png" sizes="48x48" type="image/png">
-<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
-
-<!-- iOS home-screen install -->
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caddie Triangle Pro | Practice</title>
+<meta name="theme-color" content="#f8f3e7">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Caddie Pro">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./favicon.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 
-<link rel="stylesheet" href="styles.css">
+<style>body{margin:0;padding:0 8px;background:#eee9df}button:focus-visible,select:focus-visible{outline:2px solid #ac6418}</style>
 </head>
 <body>
-<div class="app">
-
-  <div class="header">
-    <div class="header-left">
-      <div class="flag-icon">⛳</div>
-      <div>
-        <div class="header-title">Caddie Triangle Pro</div>
-        <div class="header-sub">Chad Method · v1.3</div>
+<div id="caddie-v2" class="viz-dotted-background">
+  <style>
+    #caddie-v2 {width:100%; padding:10px 0; display:grid; justify-items:center}
+    #caddie-v2 [hidden] {display:none!important}
+    #caddie-v2 .caddie-frame {width:min(100%,420px); border-radius:22px; overflow:hidden; color-scheme:dark; background:#0d161a; color:#f5faf7; font:500 15px/1.4 'DM Sans',system-ui,sans-serif; box-shadow:0 8px 20px #041e1924}
+    #caddie-v2 .caddie-header {padding:13px 16px 4px; font-size:18px; font-weight:700; letter-spacing:-.45px; display:flex; align-items:center; gap:7px}
+    #caddie-v2 .caddie-header svg {width:19px; height:19px; color:#98f4b9}
+    #caddie-v2 .caddie-header b {color:#98f4b9}
+    #caddie-v2 .caddie-nav {display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:0 12px}
+    #caddie-v2 .caddie-nav button {appearance:none; font:600 15px 'DM Sans',system-ui,sans-serif; min-height:46px; border:0; border-bottom:3px solid transparent; color:#b8cbca; background:transparent; touch-action:manipulation}
+    #caddie-v2 .caddie-nav [aria-pressed="true"] {color:#98f4b9; border-bottom-color:#98f4b9}
+    #caddie-v2 #ctp-practice, #caddie-v2 #ctp-straight {padding:0}
+    #caddie-v2 .ctp-body, #caddie-v2 .g-app {width:100%;border-radius:0;box-shadow:none}
+    #caddie-v2 #ctp-confirm[aria-pressed="true"] {background:#214c3a;color:#b5f5cc}
+    #caddie-v2 #ctp-confirm-note {padding:3px 4px}
+    #caddie-v2 .ctp-row>span {flex-basis:56px}
+  </style>
+    <style>
+  </style>
+  <div class="caddie-frame">
+    <div class="caddie-header"><span class="caddie-mark" aria-hidden="true"></span><span>Caddie Triangle <b>Pro</b></span></div>
+    <div class="caddie-nav" role="group" aria-label="Caddie mode">
+      <button type="button" aria-controls="ctp-practice" aria-pressed="true">Quick Read</button>
+      <button type="button" aria-controls="ctp-straight" aria-pressed="false">Practice</button>
+    </div>
+<div id="ctp-practice" class="caddie-panel">
+  <style>
+    #ctp-practice{width:100%;padding:12px 0;display:grid;justify-items:center;container-type:inline-size}
+    #ctp-practice *{box-sizing:border-box}
+    #ctp-practice [hidden]{display:none!important}
+    #ctp-practice .ctp-body{color-scheme:dark;--deep:#0d161a;--panel:#1a282e;--mint:#98f4b9;--gold:#ffc77e;--ink:#f6faf8;--dim:#b1c2c4;--line:#2b3a41;--mono:'DM Mono',ui-monospace,monospace;--side:16px;font:500 15px/1.35 'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--deep);width:min(100%,418px);min-width:0;border-radius:23px;overflow:hidden;box-shadow:0 9px 22px #001a131e}
+    #ctp-practice button,#ctp-practice select{font:inherit;letter-spacing:inherit;color:inherit;touch-action:manipulation;min-width:0}
+    #ctp-practice button{border:none;display:flex;align-items:center;justify-content:center;gap:6px;background:none;border-radius:10px;padding:0 10px;min-height:44px;font-weight:600;transition:background .14s,color .14s}
+    #ctp-practice button:active{filter:brightness(1.22)}
+    #ctp-practice button:disabled{opacity:.38}
+    #ctp-practice .ctp-green{background:radial-gradient(ellipse at 49% 62%,#246b49,#13442f 80%);position:relative;isolation:isolate;overflow:hidden}
+    #ctp-practice .ctp-green:before{position:absolute;inset:0;content:"";background:repeating-linear-gradient(116deg,#ddffb504 0 26px,#0e25160b 26px 52px),linear-gradient(#0c291e 0%,#13382885 34%,transparent 63%,#00170f55);z-index:-2}
+    #ctp-practice .ctp-fields{position:absolute;inset:0;pointer-events:none;z-index:-1;width:100%;height:100%;opacity:.68}
+    #ctp-practice .ctp-caption{padding:15px 9px 0;text-align:center}
+    #ctp-practice .ctp-title{font-weight:700;letter-spacing:-.95px;font-size:27px;line-height:1.12;overflow-wrap:anywhere}
+    #ctp-practice .ctp-title em{color:var(--gold);font-style:normal}
+    #ctp-practice .ctp-subtitle{font-size:14px;margin-top:5px;color:#e4f9ed;line-height:1.32}
+    #ctp-practice .ctp-drawing{display:block;width:100%;height:194px;overflow:visible}
+    #ctp-practice .ctp-drawing text{font:500 12px var(--mono);paint-order:stroke;stroke:#16402dcc;stroke-width:3px;stroke-linejoin:round}
+    #ctp-practice .ctp-mapnote{font-size:12px;color:#d1e9dc;position:absolute;bottom:17px;left:var(--side)}
+    #ctp-practice .ctp-roll{font-size:14px;position:absolute;bottom:6px;right:10px;padding:0 12px;background:#0b291ec7;border:1px solid #c7f7dd47;border-radius:26px}
+    #ctp-practice .ctp-roll svg{width:14px;height:14px;fill:currentColor}
+    #ctp-practice .ctp-pad{padding:14px var(--side) 16px;display:grid;gap:12px}
+    #ctp-practice .ctp-duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;min-width:0}
+    #ctp-practice .ctp-duo>div{min-width:0}
+    #ctp-practice .ctp-label{font-size:13px;font-weight:600;letter-spacing:.12px;color:var(--dim);display:flex;justify-content:space-between;gap:3px;align-items:center;margin-bottom:6px}
+    #ctp-practice .ctp-label span{font:400 12px var(--mono);color:var(--ink)}
+    #ctp-practice .ctp-counter{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;background:var(--panel);border-radius:12px}
+    #ctp-practice .ctp-counter button{padding:0;color:var(--mint);font-size:22px;font-weight:500;min-height:46px}
+    #ctp-practice .ctp-counter output{font:500 19px var(--mono);text-align:center}
+    #ctp-practice .ctp-row{display:flex;align-items:center;gap:8px}
+    #ctp-practice .ctp-row>span{flex:0 0 47px;font-size:14px;font-weight:600;color:var(--dim)}
+    #ctp-practice .ctp-choices{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;min-width:0}
+    #ctp-practice .ctp-choices button{background:var(--panel);font-size:14px;padding:0 4px;border:1px solid transparent}
+    #ctp-practice .ctp-choices button[aria-pressed=true]{background:#173d30;color:var(--mint);border-color:#4c916e}
+    #ctp-practice .ctp-rule{border-top:1px solid var(--line)}
+    #ctp-practice .ctp-settings{width:100%;padding:0 1px;text-align:left;justify-content:space-between;gap:6px;font-size:13.5px;font-weight:500;color:#d3e4e4}
+    #ctp-practice .ctp-settings svg{flex-shrink:0;color:var(--mint);width:17px;height:17px}
+    #ctp-practice .ctp-settings[aria-expanded=true] .ctp-expand{transform:rotate(180deg)}
+    #ctp-practice .ctp-opts{display:grid;gap:12px;padding:2px 0 14px}
+    #ctp-practice .ctp-wide{grid-template-columns:repeat(4,1fr)}
+    #ctp-practice .ctp-main{background:var(--mint);color:#092519;border-radius:12px;font-weight:700;min-height:47px}
+    #ctp-practice .ctp-bottom{padding:0 var(--side) 15px;margin-top:-3px;display:grid;gap:3px}
+    #ctp-practice .ctp-foot{font-size:13px;color:var(--dim);text-align:center}
+    #ctp-practice button:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
+    @container (max-width:365px){
+      #ctp-practice .ctp-body{--side:11px;border-radius:17px}
+      #ctp-practice .ctp-title{font-size:25px}
+      #ctp-practice .ctp-duo{gap:8px}
+      #ctp-practice .ctp-choices{gap:4px}
+      #ctp-practice .ctp-choices button,#ctp-practice .ctp-settings{font-size:13px}
+      #ctp-practice .ctp-row{gap:4px}
+      #ctp-practice .ctp-row>span{flex-basis:42px;font-size:13px}
+      #ctp-practice .ctp-label{font-size:12.5px}
+      #ctp-practice .ctp-counter output{font-size:17px}
+      #ctp-practice .ctp-drawing{height:183px}
+      #ctp-practice .ctp-subtitle{font-size:13px}
+    }
+    @media(hover:hover){#ctp-practice button:enabled:hover{filter:brightness(1.16);box-shadow:inset 0 0 0 1px #fff3}}
+    @media(prefers-reduced-motion:reduce){#ctp-practice *{transition:none!important}}
+  </style>
+  <section class="ctp-body" aria-label="Caddie Triangle Pro Quick Read">
+    <div class="ctp-green" id="ctp-hero">
+      <svg class="ctp-fields" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 410 270">
+        <defs>
+          <filter id="ctp-turf" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="3" stitchTiles="stitch" seed="11"/>
+            <feColorMatrix type="saturate" values="0"/>
+          </filter>
+          <path id="ctp-hill-a" d="M-49 -34 Q-26 59 41 93 T80 197 Q56 249 99 318"/>
+          <path id="ctp-hill-b" d="M345 -30 C403 79 280 95 298 177 S421 220 412 310"/>
+        </defs>
+        <rect width="100%" height="100%" fill="#fff" filter="url(#ctp-turf)" opacity=".115"/>
+        <g stroke="#d4ffb0" stroke-opacity=".17" stroke-width=".9" fill="none">
+          <use href="#ctp-hill-a" x="-65"/><use href="#ctp-hill-a" x="-52"/><use href="#ctp-hill-a" x="-39"/><use href="#ctp-hill-a" x="-26"/><use href="#ctp-hill-a" x="-13"/><use href="#ctp-hill-a"/><use href="#ctp-hill-a" x="13"/><use href="#ctp-hill-a" x="26"/>
+          <use href="#ctp-hill-b"/><use href="#ctp-hill-b" x="13" y="-4"/><use href="#ctp-hill-b" x="26" y="-8"/><use href="#ctp-hill-b" x="39" y="-12"/><use href="#ctp-hill-b" x="52" y="-16"/><use href="#ctp-hill-b" x="65" y="-20"/><use href="#ctp-hill-b" x="78" y="-24"/><use href="#ctp-hill-b" x="91" y="-28"/><use href="#ctp-hill-b" x="104" y="-32"/>
+        </g>
+      </svg>
+      <div class="ctp-caption" aria-live="polite" aria-atomic="true">
+        <div class="ctp-title" id="ctp-title">Set up your putt</div>
+        <div class="ctp-subtitle" id="ctp-cue"></div>
+        <div id="ctp-confidence" class="ctp-confidence" hidden>Low confidence · Aim reached the model limit</div>
       </div>
-    </div>
-    <button class="scorecard-btn" onclick="openScorecard()">
-      📋 Card
-      <span class="three-putt-badge" id="threePuttBadge" style="display:none">0</span>
-    </button>
-  </div>
-
-  <div class="session-bar">
-    <div class="session-stat"><div class="session-stat-val green" id="statHole">1</div><div class="session-stat-label">Hole</div></div>
-    <div class="session-stat"><div class="session-stat-val" id="statTotal">0</div><div class="session-stat-label">Total Putts</div></div>
-    <div class="session-stat"><div class="session-stat-val" id="statAvg">—</div><div class="session-stat-label">Avg / Hole</div></div>
-    <div class="session-stat"><div class="session-stat-val red" id="stat3Putt">0</div><div class="session-stat-label">3-Putts</div></div>
-  </div>
-
-  <!-- PLAYER BAR -->
-  <div class="player-bar" id="playerBar">
-    <div class="player-btn active" id="p1Btn" onclick="switchPlayer(1)">CVB</div>
-    <div class="player-btn" id="p2Btn" onclick="switchPlayer(2)" style="display:none"></div>
-    <button class="add-p2-btn" id="addP2Btn" onclick="activatePlayer2()">+ Add Player 2</button>
-    <div id="p2InputRow" style="display:none;flex:1;gap:8px;align-items:center">
-      <input id="p2NameInput" maxlength="12" placeholder="Player 2 name" autocomplete="off" style="flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:2px solid var(--gold);background:var(--surface2);color:var(--text);font-size:14px;font-weight:600;outline:none;font-family:'DM Sans',sans-serif" onkeydown="if(event.key==='Enter')confirmPlayer2()">
-      <button onclick="confirmPlayer2()" style="padding:8px 14px;border-radius:8px;border:2px solid var(--gold);background:var(--gold-dim);color:var(--gold);font-size:14px;font-weight:700;cursor:pointer">✓</button>
-    </div>
-  </div>
-
-  <div class="hole-nav">
-    <button class="hole-btn" onclick="changeHole(-1)">&#8249;</button>
-    <div class="hole-display">
-      <div class="hole-number" id="holeNum">1</div>
-      <div class="hole-label">Current Hole</div>
-    </div>
-    <div class="hole-logged empty" id="holeLogged">—</div>
-    <button class="hole-btn" onclick="changeHole(1)">&#8250;</button>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Distance — Your Steps (1 step ≈ 2.7 ft)</div>
-    <div class="steps-row">
-      <button class="steps-btn" onclick="changeSteps(-0.5)">−</button>
-      <div class="steps-display">
-        <div class="steps-value" id="stepsVal">8</div>
-        <div class="steps-unit">steps</div>
-        <div class="steps-feet" id="feetVal">≈ 21.6 ft</div>
+      <svg id="ctp-drawing" class="ctp-drawing" role="img" aria-label="Illustrative path from behind the ball">
+        <defs>
+          <radialGradient id="ctp-ball-fill" cx=".34" cy=".23" r=".8">
+            <stop offset="0" stop-color="#fff"/><stop offset=".58" stop-color="#f2f5ec"/><stop offset=".88" stop-color="#c6d7d2"/><stop offset="1" stop-color="#91a79f"/>
+          </radialGradient>
+          <pattern id="ctp-dimples" width="4" height="3.5" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy=".8" r=".66" fill="#496356" opacity=".27"/><circle cx="3" cy="2.5" r=".74" fill="#496356" opacity=".25"/>
+          </pattern>
+        </defs>
+        <g id="ctp-paths"></g>
+        <g id="ctp-hole">
+          <path d="M0 0L34 -9L32 -10.5Z M34 -10L57 -12L42 -6Z" fill="#001810" opacity=".31"/>
+          <ellipse rx="12.4" ry="5.5" fill="#e8f3de"/>
+          <ellipse rx="11" ry="4.2" cy=".7" fill="#081c15"/>
+          <path d="M0 .5V-35" fill="none" stroke="#fffbe9" stroke-width="1.9"/>
+          <path d="M1 -35Q7 -36 14 -32L24 -29L1 -22Z" fill="#ff7c52"/>
+          <path d="M1 -35L11 -31L1 -22Z" fill="#ffa56a"/>
+        </g>
+        <g id="ctp-ball" aria-hidden="true">
+          <ellipse rx="12" ry="4.8" cx="4.7" cy="6.6" fill="#001d18" opacity=".48"/>
+          <circle r="9.2" fill="url(#ctp-ball-fill)"/>
+          <circle r="8.75" fill="url(#ctp-dimples)"/>
+        </g>
+      </svg>
+      <span class="ctp-mapnote" id="ctp-mapnote">Illustrative roll</span>
+      <div id="ctp-clock" class="ctp-clock" hidden>
+        <div class="ctp-clock-outline" aria-hidden="true"><span>12</span><i></i></div>
+        <div class="ctp-clock-options" role="group" aria-label="Choose the low edge of the cup">
+          <button type="button" data-clock-side="-1" aria-label="7 o’clock, low side left">7</button>
+          <button type="button" data-clock-side="0" aria-label="6 o’clock, straight along the fall line">6</button>
+          <button type="button" data-clock-side="1" aria-label="5 o’clock, low side right">5</button>
+        </div>
+        <div class="ctp-clock-ball">Your ball at 6</div>
       </div>
-      <button class="steps-btn" onclick="changeSteps(0.5)">+</button>
+      <button type="button" class="ctp-roll" id="ctp-roll"><i data-lucide="play" aria-hidden="true"></i><span id="ctp-roll-label">Roll it</span></button>
     </div>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Slope (Visual Read)</div>
-    <div class="chips chips-5" style="margin-bottom:8px">
-      <div class="chip" onclick="sel('slope','zero',this)"><span class="chip-icon">⬛</span>Zero<span class="chip-pct">0%</span></div>
-      <div class="chip" onclick="sel('slope','p5',this)"><span class="chip-icon">〰️</span>½<span class="chip-pct">0.5%</span></div>
-      <div class="chip" onclick="sel('slope','low',this)"><span class="chip-icon">〰️</span>1%<span class="chip-pct">Low</span></div>
-      <div class="chip" onclick="sel('slope','low5',this)"><span class="chip-icon">📐</span>1.5%<span class="chip-pct"></span></div>
-      <div class="chip" onclick="sel('slope','mod',this)"><span class="chip-icon">📐</span>2%<span class="chip-pct">Mod</span></div>
-    </div>
-    <div class="chips chips-5">
-      <div class="chip" onclick="sel('slope','mod5',this)"><span class="chip-icon">📐</span>2.5%<span class="chip-pct"></span></div>
-      <div class="chip" onclick="sel('slope','strong',this)"><span class="chip-icon">📈</span>3%<span class="chip-pct"></span></div>
-      <div class="chip" onclick="sel('slope','strong5',this)"><span class="chip-icon">📈</span>3.5%<span class="chip-pct"></span></div>
-      <div class="chip" onclick="sel('slope','steep',this)"><span class="chip-icon">📈</span>4%<span class="chip-pct"></span></div>
-      <div class="chip" onclick="sel('slope','severe',this)"><span class="chip-icon">⛰️</span>5%<span class="chip-pct">Max</span></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Putt Direction</div>
-    <div class="chips chips-3">
-      <div class="chip" onclick="sel('hill','up',this)"><span class="chip-icon">⬆️</span>Uphill</div>
-      <div class="chip" onclick="sel('hill','flat',this)"><span class="chip-icon">➡️</span>Flat</div>
-      <div class="chip" onclick="sel('hill','down',this)"><span class="chip-icon">⬇️</span>Downhill</div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Green Speed</div>
-    <div class="chips chips-4">
-      <div class="chip" onclick="sel('speed','slow',this)"><span class="chip-icon">🐢</span>Slow<span class="chip-pct">Stimp 8</span></div>
-      <div class="chip" onclick="sel('speed','med',this)"><span class="chip-icon">⚡</span>Med<span class="chip-pct">Stimp 10</span></div>
-      <div class="chip" onclick="sel('speed','fast',this)"><span class="chip-icon">🔥</span>Fast<span class="chip-pct">Stimp 12</span></div>
-      <div class="chip" onclick="sel('speed','tour',this)"><span class="chip-icon">🏆</span>Tour<span class="chip-pct">13+</span></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Grain Direction (Bermuda)</div>
-    <div class="chips chips-3">
-      <div class="chip" onclick="sel('grain','with',this)"><span class="chip-icon">➡️</span>With<span class="chip-pct">−10% break</span></div>
-      <div class="chip" onclick="sel('grain','across',this)"><span class="chip-icon">↔️</span>Across<span class="chip-pct">neutral</span></div>
-      <div class="chip" onclick="sel('grain','against',this)"><span class="chip-icon">⬅️</span>Against<span class="chip-pct">+15% break</span></div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Capture Speed</div>
-    <div class="chips chips-3">
-      <div class="chip" onclick="sel('speedIntent','die',this)"><span class="chip-icon">🧵</span>Die It<span class="chip-pct">+20% break</span></div>
-      <div class="chip" onclick="sel('speedIntent','normal',this)"><span class="chip-icon">⚪</span>Normal<span class="chip-pct">neutral</span></div>
-      <div class="chip" onclick="sel('speedIntent','firm',this)"><span class="chip-icon">💥</span>Firm<span class="chip-pct">−15% break</span></div>
-    </div>
-    <div style="margin-top:10px;font-size:11px;color:var(--text-sec);line-height:1.6;font-weight:500;">Dying the ball amplifies break. Hitting firm reduces it.</div>
-  </div>
-
-  <div class="section">
-    <div class="section-label">Cup Low Point — Where does the cup drain?</div>
-    <div class="chips chips-3">
-      <div class="chip" onclick="sel('cup','left',this)"><span class="chip-icon">◀️</span>Left Low</div>
-      <div class="chip" onclick="sel('cup','center',this)"><span class="chip-icon">⬇️</span>Center Low</div>
-      <div class="chip" onclick="sel('cup','right',this)"><span class="chip-icon">▶️</span>Right Low</div>
-    </div>
-    <div style="margin-top:10px;font-size:11px;color:var(--text-sec);line-height:1.6;font-weight:500;">Stand behind the cup — the low side is where the ball enters.</div>
-  </div>
-
-  <div class="result-card" id="resultCard">
-    <div class="empty-result"><span class="empty-icon">📐</span>Select all inputs to read the green</div>
-  </div>
-
-  <div class="canvas-section" id="canvasSection">
-    <div class="section-label">Triangle Read</div>
-    <div class="canvas-wrap"><canvas id="triangleCanvas" height="220"></canvas></div>
-  </div>
-
-  <!-- DOUBLE BREAKER TOGGLE -->
-  <div class="section" id="dbToggleSection">
-    <div style="display:flex;align-items:center;justify-content:space-between;">
-      <div>
-        <div class="section-label" style="margin-bottom:2px">Double Breaker</div>
-        <div style="font-size:11px;color:var(--text-muted);font-weight:500;">Two slopes — one putt</div>
-      </div>
-      <button class="db-toggle" id="dbToggleBtn" onclick="toggleDoubleBreaker()">OFF</button>
-    </div>
-  </div>
-
-  <!-- DOUBLE BREAKER INPUTS -->
-  <div id="dbSection" style="display:none">
-
-    <!-- S1 -->
-    <div class="section" style="background:var(--surface)">
-      <div class="section-label" style="color:var(--green)">Segment 1 — Ball → Inflection</div>
-
-      <div style="margin-bottom:12px">
-        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sec);margin-bottom:8px">Steps to Inflection Point</div>
-        <div class="steps-row">
-          <button class="steps-btn" onclick="changeDbSteps('s1',-0.5)">−</button>
-          <div class="steps-display">
-            <div class="steps-value" id="dbS1Val">4</div>
-            <div class="steps-unit">steps</div>
-            <div class="steps-feet" id="dbS1Ft">≈ 10.8 ft</div>
+    <div id="ctp-read">
+      <div class="ctp-pad">
+        <div class="ctp-duo">
+          <div>
+            <div class="ctp-label">Steps <span id="ctp-feet">— ft</span></div>
+            <div class="ctp-counter">
+              <button type="button" data-add="-0.5" data-key="steps" aria-label="Half a step less">−</button>
+              <input type="number" id="ctp-steps" aria-label="Steps" min="0.5" max="30" step="0.5" inputmode="decimal" placeholder="—">
+              <button type="button" data-add="0.5" data-key="steps" aria-label="Half a step more">+</button>
+            </div>
           </div>
-          <button class="steps-btn" onclick="changeDbSteps('s1',0.5)">+</button>
+          <div>
+            <div class="ctp-label">Side slope</div>
+            <div class="ctp-counter">
+              <button type="button" data-add="-.5" data-key="slope" aria-label="Decrease side slope">−</button>
+              <output id="ctp-slope" aria-label="Side slope">—</output>
+              <button type="button" data-add=".5" data-key="slope" aria-label="Increase side slope">+</button>
+            </div>
+          </div>
+        </div>
+        <div class="ctp-row ctp-slope-row"><span>Slope</span>
+          <div class="ctp-choices" role="group" aria-label="Estimated side slope" data-field="slope">
+            <button type="button" data-val="0"><span>Zero</span><small>0%</small></button>
+            <button type="button" data-val="1"><span>Slight</span><small>1%</small></button>
+            <button type="button" data-val="2"><span>Moderate</span><small>2%</small></button>
+            <button type="button" data-val="3.5"><span>Strong</span><small>3.5%</small></button>
+          </div>
+        </div>
+        <div class="ctp-row"><span>Low side</span>
+          <div class="ctp-choices" role="group" aria-label="Cup low side, looking from ball to hole" data-field="side">
+            <button type="button" data-val="-1">Left</button><button type="button" data-val="0">Straight</button><button type="button" data-val="1">Right</button><button type="button" data-val="unsure" aria-controls="ctp-clock">Unsure</button>
+          </div>
+        </div>
+        <div class="ctp-row"><span>Grade</span>
+          <div class="ctp-choices" role="group" aria-label="Putt direction" data-field="grade">
+            <button type="button" data-val="0">Uphill</button><button type="button" data-val="1">Level</button><button type="button" data-val="2">Downhill</button>
+          </div>
         </div>
       </div>
-
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sec);margin-bottom:8px">Slope S1</div>
-      <div class="chips chips-5" style="margin-bottom:8px">
-        <div class="chip" onclick="selDb('s1slope','zero',this)"><span class="chip-icon">⬛</span>0%</div>
-        <div class="chip" onclick="selDb('s1slope','p5',this)"><span class="chip-icon">〰️</span>0.5%</div>
-        <div class="chip" onclick="selDb('s1slope','low',this)"><span class="chip-icon">〰️</span>1%</div>
-        <div class="chip" onclick="selDb('s1slope','low5',this)"><span class="chip-icon">📐</span>1.5%</div>
-        <div class="chip" onclick="selDb('s1slope','mod',this)"><span class="chip-icon">📐</span>2%</div>
-      </div>
-      <div class="chips chips-5" style="margin-bottom:12px">
-        <div class="chip" onclick="selDb('s1slope','mod5',this)"><span class="chip-icon">📐</span>2.5%</div>
-        <div class="chip" onclick="selDb('s1slope','strong',this)"><span class="chip-icon">📈</span>3%</div>
-        <div class="chip" onclick="selDb('s1slope','strong5',this)"><span class="chip-icon">📈</span>3.5%</div>
-        <div class="chip" onclick="selDb('s1slope','steep',this)"><span class="chip-icon">📈</span>4%</div>
-        <div class="chip" onclick="selDb('s1slope','severe',this)"><span class="chip-icon">⛰️</span>5%</div>
-      </div>
-
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sec);margin-bottom:8px">Direction S1</div>
-      <div class="chips chips-3" style="margin-bottom:12px">
-        <div class="chip" onclick="selDb('s1hill','up',this)"><span class="chip-icon">⬆️</span>Uphill</div>
-        <div class="chip" onclick="selDb('s1hill','flat',this)"><span class="chip-icon">➡️</span>Flat</div>
-        <div class="chip" onclick="selDb('s1hill','down',this)"><span class="chip-icon">⬇️</span>Downhill</div>
-      </div>
-
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sec);margin-bottom:8px">Cup Low S1</div>
-      <div class="chips chips-3">
-        <div class="chip" onclick="selDb('s1cup','left',this)"><span class="chip-icon">◀️</span>Left</div>
-        <div class="chip" onclick="selDb('s1cup','center',this)"><span class="chip-icon">⬇️</span>Center</div>
-        <div class="chip" onclick="selDb('s1cup','right',this)"><span class="chip-icon">▶️</span>Right</div>
-      </div>
-    </div>
-
-    <!-- S2 -->
-    <div class="section" style="background:var(--surface)">
-      <div class="section-label" style="color:var(--gold)">Segment 2 — Inflection → Cup</div>
-      <div style="font-size:11px;color:var(--text-muted);font-weight:500;margin-bottom:12px" id="dbS2Label">S2 steps calculated from total</div>
-
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sec);margin-bottom:8px">Slope S2</div>
-      <div class="chips chips-5" style="margin-bottom:8px">
-        <div class="chip" onclick="selDb('s2slope','zero',this)"><span class="chip-icon">⬛</span>0%</div>
-        <div class="chip" onclick="selDb('s2slope','p5',this)"><span class="chip-icon">〰️</span>0.5%</div>
-        <div class="chip" onclick="selDb('s2slope','low',this)"><span class="chip-icon">〰️</span>1%</div>
-        <div class="chip" onclick="selDb('s2slope','low5',this)"><span class="chip-icon">📐</span>1.5%</div>
-        <div class="chip" onclick="selDb('s2slope','mod',this)"><span class="chip-icon">📐</span>2%</div>
-      </div>
-      <div class="chips chips-5" style="margin-bottom:12px">
-        <div class="chip" onclick="selDb('s2slope','mod5',this)"><span class="chip-icon">📐</span>2.5%</div>
-        <div class="chip" onclick="selDb('s2slope','strong',this)"><span class="chip-icon">📈</span>3%</div>
-        <div class="chip" onclick="selDb('s2slope','strong5',this)"><span class="chip-icon">📈</span>3.5%</div>
-        <div class="chip" onclick="selDb('s2slope','steep',this)"><span class="chip-icon">📈</span>4%</div>
-        <div class="chip" onclick="selDb('s2slope','severe',this)"><span class="chip-icon">⛰️</span>5%</div>
-      </div>
-
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sec);margin-bottom:8px">Direction S2</div>
-      <div class="chips chips-3" style="margin-bottom:12px">
-        <div class="chip" onclick="selDb('s2hill','up',this)"><span class="chip-icon">⬆️</span>Uphill</div>
-        <div class="chip" onclick="selDb('s2hill','flat',this)"><span class="chip-icon">➡️</span>Flat</div>
-        <div class="chip" onclick="selDb('s2hill','down',this)"><span class="chip-icon">⬇️</span>Downhill</div>
-      </div>
-
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sec);margin-bottom:8px">Cup Low S2</div>
-      <div class="chips chips-3">
-        <div class="chip" onclick="selDb('s2cup','left',this)"><span class="chip-icon">◀️</span>Left</div>
-        <div class="chip" onclick="selDb('s2cup','center',this)"><span class="chip-icon">⬇️</span>Center</div>
-        <div class="chip" onclick="selDb('s2cup','right',this)"><span class="chip-icon">▶️</span>Right</div>
-      </div>
-    </div>
-
-    <!-- DB RESULT -->
-    <div class="result-card" id="dbResultCard" style="margin:18px">
-      <div class="empty-result"><span class="empty-icon">↗️</span>Set both segments to read the double breaker</div>
-    </div>
-
-    <!-- DB TRIANGLE -->
-    <div class="canvas-section visible" id="dbCanvasSection" style="display:none">
-      <div class="section-label">Double Breaker Read</div>
-      <div class="canvas-wrap"><canvas id="dbCanvas" height="260"></canvas></div>
-    </div>
-
-  </div>
-
-  <div class="putt-log-section" id="puttLogSection">
-    <div class="chad-tip" id="puttChadTip" style="display:none;margin:0 0 16px"></div>
-    <div class="section-label">First Putt Distance — Feet</div>
-    <div class="steps-row">
-      <button class="steps-btn" onclick="changeDist(-1)">−</button>
-      <div class="steps-display">
-        <div class="steps-value" id="distVal">—</div>
-        <div class="steps-unit">feet</div>
-        <div class="steps-feet" id="distFtVal"></div>
-      </div>
-      <button class="steps-btn" onclick="changeDist(1)">+</button>
-    </div>
-    <div class="section-label" style="margin-top:16px">How many putts?</div>
-    <div class="putt-chips">
-      <div class="putt-chip p1" onclick="logPutts(1)">1<span class="putt-chip-label">ACE</span></div>
-      <div class="putt-chip p2" onclick="logPutts(2)">2<span class="putt-chip-label">GOOD</span></div>
-      <div class="putt-chip p3" onclick="logPutts(3)">3<span class="putt-chip-label">3-PUTT</span></div>
-      <div class="putt-chip p4" onclick="logPutts(4)">4+<span class="putt-chip-label">BLOW-UP</span></div>
-    </div>
-    <div id="missSection" style="display:none;margin-top:16px">
-      <div class="section-label">Result</div>
-      <div class="miss-chips" style="grid-template-columns:1fr;margin-bottom:10px">
-        <div class="miss-chip made" onclick="logMiss('made',this)">✅ Made</div>
-      </div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sec);margin-bottom:6px">Line</div>
-      <div class="miss-chips" id="missLineRow" style="margin-bottom:10px">
-        <div class="miss-chip" onclick="selMissPart('line','left',this)">◀ Left</div>
-        <div class="miss-chip" onclick="selMissPart('line','online',this)">🎯 On-Line</div>
-        <div class="miss-chip" onclick="selMissPart('line','right',this)">Right ▶</div>
-      </div>
-      <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sec);margin-bottom:6px">Distance</div>
-      <div class="miss-chips" id="missDistRow">
-        <div class="miss-chip" onclick="selMissPart('dist','short',this)">⬇ Short</div>
-        <div class="miss-chip" onclick="selMissPart('dist','good',this)">✓ Good Pace</div>
-        <div class="miss-chip" onclick="selMissPart('dist','long',this)">⬆ Long</div>
-      </div>
-    </div>
-    <div id="calSection" style="display:none;margin-top:18px;padding-top:16px;border-top:1px solid var(--border)">
-      <div class="section-label">Read Accuracy — how did it actually break?</div>
-      <div class="miss-chips" id="calDirRow" style="margin-bottom:10px">
-        <div class="miss-chip" onclick="selCalPart('dir','under',this)">Broke MORE<span class="putt-chip-label">missed low</span></div>
-        <div class="miss-chip" onclick="selCalPart('dir','pure',this)">🎯 Dead On<span class="putt-chip-label">read was pure</span></div>
-        <div class="miss-chip" onclick="selCalPart('dir','over',this)">Broke LESS<span class="putt-chip-label">missed high</span></div>
-      </div>
-      <div id="calMagWrap" style="display:none">
-        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-sec);margin-bottom:6px">By how much? (cup widths ≈ 4.25" each)</div>
-        <div class="miss-chips" id="calMagRow" style="grid-template-columns:1fr 1fr 1fr 1fr">
-          <div class="miss-chip" onclick="selCalPart('cups',0.5,this)">½</div>
-          <div class="miss-chip" onclick="selCalPart('cups',1,this)">1</div>
-          <div class="miss-chip" onclick="selCalPart('cups',2,this)">2</div>
-          <div class="miss-chip" onclick="selCalPart('cups',3,this)">3+</div>
+      <div class="ctp-bottom">
+        <div class="ctp-rule">
+          <button type="button" class="ctp-settings" id="ctp-settings" aria-controls="ctp-opts" aria-expanded="false"><i data-lucide="sliders-horizontal" aria-hidden="true"></i><span id="ctp-conditions">Stimp 10 · Across grain · Normal</span><i data-lucide="chevron-down" class="ctp-expand" aria-hidden="true"></i></button>
+          <div class="ctp-opts" id="ctp-opts" hidden>
+            <div><div class="ctp-label">Green speed</div>
+              <div class="ctp-choices ctp-wide" role="group" aria-label="Green speed" data-field="speed">
+                <button type="button" data-val="0">8</button><button type="button" data-val="1">10</button><button type="button" data-val="2">12</button><button type="button" data-val="3">13+</button>
+              </div>
+            </div>
+            <div><div class="ctp-label">Grain</div>
+              <div class="ctp-choices" role="group" aria-label="Grain direction" data-field="grain">
+                <button type="button" data-val="0">With</button><button type="button" data-val="1">Across</button><button type="button" data-val="2">Against</button>
+              </div>
+            </div>
+            <div><div class="ctp-label">Pace at the cup <span id="ctp-mult"></span></div>
+              <div class="ctp-choices" role="group" aria-label="Pace at the cup" data-field="pace">
+                <button type="button" data-val="0">Die it</button><button type="button" data-val="1">Normal</button><button type="button" data-val="2">Firm</button>
+              </div>
+            </div>
+          </div>
         </div>
+        <div class="ctp-actions">
+          <button type="button" id="ctp-new">New putt</button>
+          <button type="button" class="ctp-main" id="ctp-confirm" aria-pressed="false">Confirm your spot</button>
+        </div>
+        <div class="ctp-foot" id="ctp-confirm-note" aria-live="polite" hidden></div>
+        <details class="field-log">
+          <summary>Practice log <span id="ctp-log-count">0 today</span></summary>
+          <div id="ctp-log-read" aria-live="polite"></div>
+          <form id="ctp-log-form">
+            <label>Start line<select id="ctp-log-start">
+              <option value="">Unsure</option><option>On line</option><option>Left of line</option><option>Right of line</option>
+            </select></label>
+            <label>Finish<select id="ctp-log-finish" required>
+              <option value="">Choose outcome</option><option>Made</option><option>Short</option><option>Long</option><option>Hole-high, low side</option><option>Hole-high, high side</option><option>Other</option>
+            </select></label>
+            <button type="button" id="ctp-log-add">Log putt</button>
+          </form>
+          <div id="ctp-log-status" aria-live="polite"></div>
+          <pre id="ctp-log-history" aria-label="Today's practice results" hidden></pre>
+        </details>
       </div>
-      <div id="calConfirm" style="display:none;margin-top:10px;padding:10px 12px;background:var(--surface2);border:1px solid var(--border-bright);border-radius:8px;color:var(--text-sec);font-size:12px;font-weight:600;line-height:1.5"></div>
     </div>
-    <div class="logged-confirm" id="loggedConfirm"></div>
-    <button class="log-p2-btn" id="logP2Btn" onclick="startLogP2()"></button>
-  </div>
-
+  </section>
 </div>
-
-<!-- SCORECARD MODAL -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeScorecard(event)">
-  <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title">📋 Scorecard</div>
-      <button class="modal-close" onclick="closeScorecard()">✕</button>
-    </div>
-    <div class="scorecard-totals" id="scorecardTotals"></div>
-
-    <div id="analyticsPanel" style="margin:0 18px 16px;padding:14px;background:var(--surface2);border:1px solid var(--border);border-radius:12px;">
-      <div style="color:var(--green);font-weight:700;font-size:13px;margin-bottom:10px;">🧠 Round Insights</div>
-      <div id="analyticsContent" style="font-size:12px;line-height:1.8;color:var(--text-sec);"></div>
-    </div>
-    <table class="scorecard-table">
-      <thead><tr id="scorecardHeader"><th>Hole</th><th>CVB</th><th>Dist</th><th>Miss</th></tr></thead>
-      <tbody id="scorecardBody"></tbody>
-    </table>
-    <div style="height:16px"></div>
-    <div style="display:flex;gap:10px;margin:0 18px;">
-      <button class="reset-btn" id="resetBtn" onclick="confirmReset()" style="flex:1">↺ Reset</button>
-      <button class="reset-btn" onclick="exportRound()" style="flex:1;border-color:var(--green);color:var(--green)">⬆ Export</button>
-    </div>
-  </div>
-</div>
-
-<!-- EXPORT MODAL -->
-<div class="modal-overlay" id="exportOverlay">
-  <div class="modal">
-    <div class="modal-header">
-      <div class="modal-title">⬆ Round Export</div>
-      <button class="modal-close" onclick="closeExport()">✕</button>
-    </div>
-    <div style="padding:16px 18px 8px;">
-      <div id="exportStatus" style="font-size:12px;color:var(--green);font-weight:600;margin-bottom:10px;">✅ Copied — paste into Cowork with scorecard photo</div>
-      <pre id="exportText" style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:14px;font-family:'DM Mono',monospace;font-size:11px;color:var(--text-sec);overflow-x:auto;line-height:1.6;white-space:pre-wrap;word-break:break-all;max-height:300px;overflow-y:auto;"></pre>
-    </div>
-    <div style="height:16px"></div>
-    <div style="display:flex;gap:10px;margin:0 18px;">
-      <button class="reset-btn" onclick="shareRound()" style="flex:1;border-color:var(--gold);color:var(--gold)">📤 Save / Share</button>
-      <button class="reset-btn" onclick="closeExport()" style="flex:1;border-color:var(--green);color:var(--green)">Done</button>
-    </div>
-    <div style="height:16px"></div>
-  </div>
-</div>
-
-<script src="app.js"></script>
 <script>
-  // Register the service worker for offline support / installability.
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('service-worker.js').catch(function (err) {
-        console.warn('Service worker registration failed:', err);
-      });
-    });
+(() => {
+  const root=document.getElementById('ctp-practice')
+  const el=name=>root.querySelector('#ctp-'+name)
+  const all=s=>Array.from(root.querySelectorAll(s))
+  const put=(id,s)=>{el(id).textContent=s}
+  const show=(id,yes)=>{el(id).hidden=!yes}
+  const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi))
+  const fmt = x => (Math.round(x * 10) / 10).toString()
+  const cup=4.25
+  const slopeSpeed=[.8,1,1.25,1.5], gradeFactor=[.7,1,1.35], grainFactor=[.9,1,1.15], intentFactor=[1.1,1,.92]
+  const gradeName=['Uphill','Level','Downhill'], speedName=['8','10','12','13+'], grainName=['With','Across','Against'], paceName=['Die it','Normal','Firm']
+  const read = {steps: null, slope: null, side: null, grade: null, speed: 1, grain: 1, pace: 1}
+  const distanceInput = el('steps')
+  const proximityBands = [[6, 8, .65, .75], [10, 12, .75, .85], [15, 18, .85, 1]]
+  let confirmedRead = null
+  let pendingPutt = null
+  const feet = p => p.steps * 27 / 10
+  const spotDistance = p => feet(p) < 2.7 ? 1 : 2
+  function proximityFactor(distance) {
+    for (const [start, end, from, to] of proximityBands) {
+      if (distance <= start) return from
+      if (distance < end) return from + (to - from) * (distance - start) / (end - start)
+    }
+    return 1
   }
+  function estimate(p) {
+    if (!p.side || !p.slope) return {aim: 0, capped: false}
+    const distance = feet(p)
+    const raw = distance * (p.slope / 2) * slopeSpeed[p.speed] * gradeFactor[p.grade]
+      * grainFactor[p.grain] * proximityFactor(distance) * intentFactor[p.pace]
+    const limit = distance * 12 * .30
+    return {aim: -p.side * Math.min(raw, limit), capped: raw > limit}
+  }
+  function missingInputs(p) {
+    const missing = []
+    if (p.steps === null) missing.push('steps')
+    if (p.grade === null) missing.push('grade')
+    if (p.slope === 0 || p.side === 0) return missing
+    if (p.slope === null) missing.push('side slope')
+    if (p.side !== -1 && p.side !== 1) missing.push('low side')
+    return missing
+  }
+  function target(inches) {
+    if(!inches) return 'Center cup'
+    const n=Math.round(Math.abs(inches)*2/cup)/2
+    const word=inches<0?' left':' right'
+    if(n===0) return fmt(Math.abs(inches))+'″'+word
+    const val=n%.5===0 && n%1!==0?((n<1?'':Math.floor(n))+'½'):n
+    return val+(n<=1?' cup':' cups')+word
+  }
+  const heading = inches => inches ? 'Aim about <em>' + target(inches) + '</em>' : 'Aim <em>center cup</em>'
+  const conditions=p=>'Stimp '+speedName[p.speed]+' · '+grainName[p.grain]+' grain · '+paceName[p.pace]
+  function cue(p, aim) {
+    if(!aim) return feet(p)>30?'Straight start · Finish within 3 ft':'Straight start · '+paceName[p.pace]+' pace'
+    const initial=spotDistance(p)*Math.abs(aim)/feet(p)
+    const dir=aim<0?'left':'right'
+    return 'At '+spotDistance(p)+' ft, start '+fmt(initial)+'″ '+dir+(feet(p)>30?' · 3 ft leave goal':'')
+  }
+  let rollFrame = 0
+  let pathFrame = 0
+  let rolling = false
+  const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const geom={x:0,top:0,bottom:0,dx:0}
+  const delta=(inch,ft)=>inch/(12*ft)
+  function at(t){
+    return [geom.x+geom.dx*t*(1-t)*(1+.55*t), geom.bottom+(geom.top-geom.bottom)*t]
+  }
+  function place(t=0,scale=1){
+    const [x,y]=at(t)
+    el('ball').setAttribute('transform','translate('+x+' '+y+') scale('+scale+')')
+  }
+  function stopRoll() {
+    cancelAnimationFrame(rollFrame)
+    rolling=false
+    put('roll-label','Roll it')
+    place()
+  }
+  function roll() {
+    if(rolling){stopRoll();return}
+    if(reduced()){
+      const end=el('roll-label').textContent!=='Replay'
+      place(end?1:0,end?.42:1)
+      put('roll-label',end?'Replay':'Roll it')
+      return
+    }
+    rolling=true
+    put('roll-label','Stop')
+    const start=performance.now()
+    const duration=1050+Math.min(950,feet(read)*29)
+    const frame=now=>{
+      const v=clamp((now-start)/duration,0,1)
+      const shrink=clamp((now-start-duration)/145,0,1)
+      place(1.72*v-.72*v*v, (1-v*.27)*(1-shrink))
+      if(shrink<1) rollFrame=requestAnimationFrame(frame)
+      else{rolling=false;put('roll-label','Replay')}
+    }
+    rollFrame=requestAnimationFrame(frame)
+  }
+  function draw(animate=false) {
+    stopRoll()
+    cancelAnimationFrame(pathFrame)
+    const svg=el('drawing'),w=svg.clientWidth,h=svg.clientHeight
+    if (!w || !h || missingInputs(read).length) return
+    svg.setAttribute('viewBox','0 0 '+w+' '+h)
+    const p = read, {aim} = estimate(read)
+    const C=w/2,T=54,B=h-27
+    const factor=Math.min((B-T)*7.8, (C-38)/Math.max(Math.abs(delta(aim,feet(p))),.0001))
+    const px=n=>factor*delta(n,feet(p))
+    const final=px(aim)
+    const initial=animate&&!reduced()?geom.dx:final
+    geom.x=C;geom.top=T;geom.bottom=B
+    el('hole').setAttribute('transform','translate('+C+' '+T+')')
+    const start=performance.now()
+    svg.setAttribute('aria-label', aim
+      ? 'View from behind the ball. Dashed gold start line toward '+target(aim)+'.'
+      : 'Straight line into the center of the cup.')
+    function paint(time){
+      const t=initial===final?1:clamp((time-start)/170,0,1)
+      const d=final+(initial-final)*Math.pow(1-t,3),A=C+d
+      geom.dx=d
+      let out='<path d="M'+C+' '+B+'V'+T+'" stroke="#d0f2dc" stroke-opacity=".55" stroke-dasharray="3 5" stroke-width="1.1"/>'
+      {
+        const gold='#ffc77e'
+        if(Math.abs(d)>.5) {
+          out+='<path d="M'+C+' '+B+' L'+A+' '+T+'H'+C+'Z" fill="#e5ff9c" fill-opacity=".062"/>'
+          out+='<path d="M'+C+' '+B+' L'+A+' '+T+'" stroke="'+gold+'" stroke-linecap="round" stroke-width="1.8" stroke-dasharray="5 5" fill="none"/>'
+          out+='<path d="M'+A+' '+T+'H'+C+'" stroke="'+gold+'" stroke-width="1.1" opacity=".78"/>'
+          if(Math.abs(d)>16)out+='<circle cx="'+A+'" cy="'+T+'" r="6.5" stroke="'+gold+'" stroke-width="1.6" fill="#214532"/><circle cx="'+A+'" cy="'+T+'" r="2.5" fill="'+gold+'"/>'
+          if(t===1){
+            const label=fmt(Math.abs(aim))+'″'
+            let lx=clamp(A,40,w-40)
+            if(d>0) lx=Math.max(lx,C+60)
+            else lx=Math.min(lx,C-43)
+            out+='<text text-anchor="middle" x="'+lx+'" y="'+(T-15)+'" fill="'+gold+'">'+label+'</text>'
+          }
+        }
+        const curve='M'+C+' '+B+' C'+(C+d/3)+' '+(B+(T-B)/3)+' '+(C+1.55*d/3)+' '+(B+2*(T-B)/3)+' '+C+' '+T
+        out+='<path d="'+curve+'" stroke="#0a3b27" stroke-width="5" opacity=".31" fill="none"/><path d="'+curve+'" stroke="#aeffca" stroke-width="3" fill="none" stroke-linecap="round"/>'
+      }
+      if (confirmedRead) {
+        const startFraction = spotDistance(p) / feet(p)
+        const spotX = C + d * startFraction
+        const spotY = B + (T - B) * startFraction
+        out += '<circle cx="'+spotX+'" cy="'+spotY+'" r="5" fill="#174732" stroke="#ffc77e" stroke-width="2.4"/>'
+      }
+      el('paths').innerHTML=out
+      if(!rolling)place()
+      if(t<1)pathFrame=requestAnimationFrame(paint)
+    }
+    paint(start)
+  }
+  function renderSelected() {
+    all('[data-field]').forEach(group=>{
+      const key=group.dataset.field
+      group.querySelectorAll('button').forEach(button => {
+        const value = button.dataset.val
+        const selected = (value === 'unsure' ? value : Number(value)) === read[key]
+        button.setAttribute('aria-pressed', String(selected))
+      })
+    })
+  }
+  function quick(animate = false) {
+    put('feet', read.steps === null ? '— ft' : fmt(feet(read)) + ' ft')
+    put('slope', read.slope === null ? '—' : read.slope + '%')
+    all('[data-add]').forEach(button => {
+      const {key, add} = button.dataset
+      const value = (read[key] ?? 0) + Number(add)
+      button.disabled = key === 'steps' ? value < .5 || value > 30 : value < 0 || value > 5
+    })
+    put('conditions', conditions(read))
+    const pct = Math.round((intentFactor[read.pace] - 1) * 100)
+    put('mult', pct === 0 ? 'Baseline' : (pct > 0 ? '+' : '−') + Math.abs(pct) + '% break')
+
+    const missing = missingInputs(read)
+    const ready = missing.length === 0
+    const needsClock = read.side === 'unsure' && read.slope !== 0
+    show('clock', needsClock)
+    el('drawing').toggleAttribute('hidden', !ready)
+    show('roll', ready)
+    show('mapnote', ready)
+    el('confirm').disabled = !ready || Boolean(confirmedRead)
+    el('confirm').setAttribute('aria-pressed', String(Boolean(confirmedRead)))
+    put('confirm', confirmedRead ? 'Spot confirmed' : pendingPutt ? 'Confirm new spot' : 'Confirm your spot')
+    put('confirm-note', confirmedRead ? 'Match the gold marker to a spot from behind the ball.' : '')
+    show('confirm-note', Boolean(confirmedRead))
+    el('log-add').disabled = !pendingPutt
+    put('log-read', pendingPutt
+      ? 'Confirmed · ' + fmt(pendingPutt.distanceFt) + ' ft · ' + target(pendingPutt.signedAimInches)
+      : 'Confirm your spot before hitting the putt to save the read.')
+
+    const result = ready ? estimate(read) : null
+    show('confidence', Boolean(result?.capped))
+    if (ready) {
+      el('title').innerHTML = heading(result.aim)
+      put('cue', cue(read, result.aim))
+      draw(animate)
+    } else {
+      stopRoll()
+      cancelAnimationFrame(pathFrame)
+      put('title', needsClock ? 'Find the low edge' : 'Set up your putt')
+      put('cue', needsClock
+        ? 'From behind the ball, where would water roll off the cup?'
+        : 'Set ' + missing.join(', ') + ' to get an aim.')
+    }
+    renderSelected()
+  }
+
+  function updateRead(animate = true) {
+    confirmedRead = null
+    quick(animate)
+  }
+
+  distanceInput.addEventListener('input', () => {
+    read.steps = distanceInput.value && distanceInput.validity.valid ? distanceInput.valueAsNumber : null
+    updateRead()
+  })
+  distanceInput.addEventListener('change', () => {
+    if (read.steps === null && distanceInput.value) distanceInput.reportValidity()
+  })
+
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button')
+    if (!button || button.disabled || !root.contains(button)) return
+    const data = button.dataset
+    if (data.add) {
+      const value = (read[data.key] ?? 0) + Number(data.add)
+      read[data.key] = value
+      if (data.key === 'steps') distanceInput.value = value
+      updateRead()
+      return
+    }
+    if (data.clockSide !== undefined) {
+      read.side = Number(data.clockSide)
+      updateRead(false)
+      const selectedSide = root.querySelector('[data-field="side"] [data-val="'+read.side+'"]')
+      selectedSide.focus({preventScroll:true})
+      return
+    }
+    if (data.val !== undefined) {
+      const key = button.closest('[data-field]').dataset.field
+      read[key] = data.val === 'unsure' ? data.val : Number(data.val)
+      updateRead()
+      return
+    }
+    if (button.id === 'ctp-new') {
+      Object.assign(read, {steps: null, slope: null, side: null, grade: null})
+      distanceInput.value = ''
+      updateRead(false)
+      return
+    }
+    if (button.id === 'ctp-roll') roll()
+    if (button.id === 'ctp-confirm') {
+      const result = estimate(read)
+      confirmedRead = {
+        ...read,
+        distanceFt: feet(read),
+        signedAimInches: result.aim,
+        capped: result.capped
+      }
+      pendingPutt = confirmedRead
+      el('log-form').reset()
+      quick()
+    }
+    if (button.id === 'ctp-settings') {
+      const expanded = el('opts').hidden
+      show('opts', expanded)
+      button.setAttribute('aria-expanded', String(expanded))
+    }
+  })
+  const now = new Date()
+  const day = now.toLocaleDateString('en-CA')
+  const storageKey = 'caddie-triangle-practice-v1:' + day
+  let records = []
+  let persistent = true
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey) || '[]')
+    if (Array.isArray(stored)) records = stored.filter(record => typeof record.summary === 'string')
+  } catch {
+    persistent = false
+  }
+
+  function refreshLog(message) {
+    put('log-count', records.length + ' today')
+    show('log-history', records.length > 0)
+    put('log-history', records.map(record => record.summary).join('\n'))
+    put('log-status', message || (persistent ? 'Saved in this browser' : 'Keep this preview open to retain the log.'))
+  }
+  el('log-add').addEventListener('click', () => {
+    if (!el('log-finish').reportValidity()) return
+    const finish = el('log-finish').value
+    if (!pendingPutt || !finish) return
+    const start = el('log-start').value || 'Start unsure'
+    records.push({
+      ...pendingPutt,
+      start, finish,
+      summary: fmt(pendingPutt.distanceFt) + ' ft · ' + target(pendingPutt.signedAimInches) + ' · ' + start + ' · ' + finish
+    })
+    pendingPutt = null
+    confirmedRead = null
+    if (persistent) {
+      try { localStorage.setItem(storageKey, JSON.stringify(records)) }
+      catch { persistent = false }
+    }
+    el('log-form').reset()
+    quick()
+    refreshLog(persistent ? 'Putt saved in this browser.' : 'Putt logged. Keep this preview open to retain it.')
+  })
+  refreshLog()
+  quick()
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => {
+      if (!root.hidden && !missingInputs(read).length) draw()
+    }).observe(el('drawing'))
+  } else window.addEventListener('resize', () => draw())
+})()
 </script>
+<div id="ctp-straight" class="caddie-panel" hidden>
+  <style>
+    #ctp-straight{display:grid;justify-items:center;width:100%;padding:10px 0;container-type:inline-size}
+    #ctp-straight *{box-sizing:border-box}
+    #ctp-straight [hidden]{display:none!important}
+    #ctp-straight .g-app{color-scheme:dark;--base:#0d161a;--muted:#b8cbca;--light:#f7fbfa;--mint:#98f4b9;--gold:#ffc77e;--button:#1e3036;--mono:'DM Mono',ui-monospace,monospace;width:min(100%,416px);min-width:0;border-radius:22px;overflow:hidden;background:var(--base);color:var(--light);font:500 15px/1.35 'DM Sans',system-ui,sans-serif;box-shadow:0 7px 16px #041e1919}
+    #ctp-straight .g-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:6px}
+    #ctp-straight .g-brand{display:flex;align-items:center;gap:7px;letter-spacing:-.5px;font-size:17px;font-weight:700;white-space:nowrap}
+    #ctp-straight .g-brand b,#ctp-straight .g-brand svg{color:var(--mint)}
+    #ctp-straight .g-brand svg{width:20px;height:20px;fill:#98f4b926}
+    #ctp-straight .g-small{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:1.1px;color:var(--muted)}
+    #ctp-straight .g-field{position:relative;background:linear-gradient(180deg,#0f3125 1%,#0a291f12 57%,#08271d48),repeating-linear-gradient(115deg,#e3ffe707 0 30px,#082e200d 30px 60px),radial-gradient(ellipse at 48% 55%,#2a7751,#123d30);overflow:hidden}
+    #ctp-straight .g-intro{text-align:center;padding:16px 8px 0;position:relative;z-index:1}
+    #ctp-straight .g-title{font-size:25px;letter-spacing:-.85px;font-weight:700;line-height:1.18}
+    #ctp-straight .g-sub{color:#dbefe5;font-size:14px;margin-top:4px}
+    #ctp-straight .g-field .g-surface{inset:0;width:100%;height:100%;position:absolute;pointer-events:none}
+    #ctp-straight .g-map{position:relative;height:258px;isolation:isolate}
+    #ctp-straight .g-map .g-plot{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+    #ctp-straight .g-high{font:500 11.5px var(--mono);letter-spacing:.8px;fill:#edffef}
+    #ctp-straight button{appearance:none;color:var(--light);touch-action:manipulation;min-height:46px;min-width:0;border:1px solid transparent;border-radius:11px;font:600 15px 'DM Sans',system-ui,sans-serif;padding:6px 12px;background:var(--button)}
+    #ctp-straight .g-dot{position:absolute;width:46px;height:46px;border-radius:50%;transform:translate(-50%,-50%);font:500 17px var(--mono);border:1px solid #b9edd670;background:#113d2e;box-shadow:0 3px 5px #001a0d21;color:#f5fff4;display:grid;place-items:center;padding:0}
+    #ctp-straight .g-dot[data-try="done"]{color:#c5e7db;background:#103426;border-style:dashed}
+    #ctp-straight .g-dot[data-try="now"]{background:#f4fff5;color:#104332;box-shadow:0 0 0 4px #c3ffd82b}
+    #ctp-straight .g-dot[data-try="found"]{background:var(--gold);color:#1b301f;border-color:var(--gold);box-shadow:0 0 0 4px #ffed9d27}
+    #ctp-straight .g-dot:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+    #ctp-straight .g-dot[data-try="past"]{opacity:.66}
+    #ctp-straight .g-dot:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+    #ctp-straight .g-bottom{padding:15px 16px 16px;display:grid;gap:12px}
+    #ctp-straight .g-main{font-size:17px;font-weight:700;letter-spacing:-.25px}
+    #ctp-straight .g-note{font-size:14px;color:var(--muted);margin-top:4px}
+    #ctp-straight .g-options{display:flex;gap:7px}
+    #ctp-straight .g-options button{flex:1;padding:5px}
+    #ctp-straight .g-primary{background:var(--mint);color:#0a251a;font-weight:700}
+    #ctp-straight .g-primary:disabled{background:#213f33;color:#cceddb}
+    #ctp-straight .g-foot{font:400 12px var(--mono);color:#d0ecd9;text-align:center;padding:0 8px 12px;min-height:27px}
+    @media(hover:hover){#ctp-straight button:enabled:hover{filter:brightness(1.15);border-color:#b9ffcf}}
+    @container(max-width:350px){#ctp-straight .g-top{padding:13px 12px}#ctp-straight .g-brand{font-size:16px;gap:5px}#ctp-straight .g-title{font-size:23px}#ctp-straight .g-bottom{padding:14px 12px}#ctp-straight .g-small{font-size:11px;letter-spacing:.9px}}
+  </style>
+  <section class="g-app" aria-label="Caddie Triangle Pro fall line practice">
+    <div class="g-field">
+      <svg class="g-surface" aria-hidden="true" viewBox="0 0 400 356" preserveAspectRatio="none">
+        <defs>
+          <filter id="gp-grain"><feTurbulence baseFrequency=".78" numOctaves="3" seed="19"/><feColorMatrix type="saturate" values="0"/></filter>
+          <path id="gp-bank" d="M-18 -22 C30 65 128 57 71 158 S68 281 126 383"/>
+        </defs>
+        <rect width="400" height="356" filter="url(#gp-grain)" opacity=".085"/>
+        <g fill="none" stroke="#ddffbb" stroke-opacity=".097" stroke-width=".95">
+          <g id="gp-bank-set">
+            <use href="#gp-bank" x="-75"/><use href="#gp-bank" x="-60"/><use href="#gp-bank" x="-45"/><use href="#gp-bank" x="-30"/><use href="#gp-bank" x="-15"/><use href="#gp-bank"/><use href="#gp-bank" x="15"/><use href="#gp-bank" x="30"/>
+          </g>
+          <use href="#gp-bank-set" transform="translate(400 340) rotate(180)"/>
+        </g>
+      </svg>
+      <div class="g-intro">
+        <div id="gp-title" class="g-title">Find straight uphill</div>
+        <div id="gp-sub" class="g-sub">3 ft from the cup · One even slope</div>
+      </div>
+      <div class="g-map" id="gp-map" role="group" aria-label="Practice putts from clock positions around the cup">
+        <svg class="g-plot" id="gp-plot" role="img" aria-label="Practice green with the original ball at 6 o’clock">
+          <defs>
+            <radialGradient id="gp-pearl" cx=".32" cy=".24" r=".82">
+              <stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fbfff7"/><stop offset=".86" stop-color="#c2dcd8"/><stop offset="1" stop-color="#83a696"/>
+            </radialGradient>
+            <pattern id="gp-pits" width="3.5" height="3" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r=".58" fill="#49695d" opacity=".24"/><circle cx="2.75" cy="2.5" r=".58" fill="#49695d" opacity=".26"/>
+            </pattern>
+          </defs>
+          <g id="gp-guide"></g>
+          <g id="gp-old"></g>
+          <g id="gp-direction"></g>
+          <g id="gp-line"></g>
+          <path id="gp-roll" stroke="#c1ffbf" stroke-width="3.25" fill="none" stroke-linecap="round"/>
+          <g id="gp-hole">
+            <path d="M0 0L38 -10L35 -11Z M36 -11L59 -12L44 -6Z" fill="#001910" opacity=".3"/>
+            <ellipse rx="12.7" ry="8.8" fill="#e9f5df"/>
+            <ellipse rx="11.3" ry="7.5" cy=".55" fill="#081c14"/>
+            <path d="M0 1V-38" fill="none" stroke="#fffbeb" stroke-width="1.8"/>
+            <path d="M1 -38Q7 -39 15 -35L25 -31L1 -24Z" fill="#ff7d52"/>
+            <path d="M1 -38L12 -34L1 -24Z" fill="#ffab6a"/>
+          </g>
+          <g id="gp-ball" aria-hidden="true">
+            <ellipse rx="10" ry="4.6" cx="3.8" cy="5.8" fill="#061b11" opacity=".48"/>
+            <circle r="8" fill="url(#gp-pearl)"/><circle r="7.9" fill="url(#gp-pits)"/>
+          </g>
+        </svg>
+        <button type="button" class="g-dot" data-h="8" aria-label="Test from 8 o’clock">8</button>
+        <button type="button" class="g-dot" data-h="7" aria-label="Test from 7 o’clock">7</button>
+        <button type="button" class="g-dot" data-h="6" aria-label="Test from your ball at 6 o’clock" data-try="now">6</button>
+        <button type="button" class="g-dot" data-h="5" aria-label="Test from 5 o’clock">5</button>
+        <button type="button" class="g-dot" data-h="4" aria-label="Test from 4 o’clock">4</button>
+      </div>
+      <div id="gp-legend" class="g-foot">Your ball at 6 o’clock</div>
+    </div>
+    <div class="g-bottom">
+      <div aria-live="polite" aria-atomic="true">
+        <div id="gp-feedback" class="g-main">Where’s the straight uphill putt?</div>
+        <div id="gp-detail" class="g-note">Tap a number to roll a ball at the center.</div>
+      </div>
+      <button type="button" id="gp-act" class="g-primary">Roll from 6 o’clock</button>
+      <div class="g-options" id="gp-call" role="group" aria-label="Predict the break from 6 o’clock" hidden>
+        <button type="button" data-call="-1">Left</button>
+        <button type="button" data-call="0">Straight</button>
+        <button type="button" data-call="1">Right</button>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const app=document.getElementById('ctp-straight')
+  const get=name=>app.querySelector('#gp-'+name)
+  const set=(name,value)=>{get(name).textContent=value}
+  const dots=Array.from(app.querySelectorAll('[data-h]'))
+  const angle=h=>Math.PI*h/6
+  const vector=h=>[Math.sin(angle(h)),-Math.cos(angle(h))]
+  const side=(h,low)=>Math.sin(angle(h-low))
+  const word=s=>s===0?'straight':s>0?'right':'left'
+  const clamp=(n,a,b)=>Math.max(a,Math.min(n,b))
+  let x,y,r,arc,low=5,from=6,phase='start',past=[],choice=null
+  let anim=0,frac=0,bag=[7,6,4,8]
+  const point=(h,dist)=>{const [a,b]=vector(h);return [x+a*dist,y+b*dist]}
+  const path=(d,color,width,dash='')=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'
+  function resize(){
+    const w=get('map').clientWidth,h=get('map').clientHeight
+    if(!w||!h)return
+    x=w/2
+    arc=Math.min(147,(x-29)/.86603)
+    y=h-arc-29
+    r=arc-35
+    get('plot').setAttribute('viewBox','0 0 '+w+' '+h)
+    get('hole').setAttribute('transform','translate('+x+' '+y+')')
+    dots.forEach(b=>{
+      const [a,c]=point(+b.dataset.h,arc)
+      b.style.left=a+'px'
+      b.style.top=c+'px'
+    })
+    let guide=path('M'+point(8,arc)+' A'+arc+' '+arc+' 0 0 0 '+point(4,arc),'#c9ffd38c',1.2,'2 5')
+    for(let i=0;i<=24;i++){
+      const hr=4+i/6
+      guide+=path('M'+point(hr,r-3)+'L'+point(hr,r+(i%6===0?8:1)),i%6===0?'#e2ffee88':'#c5edd54d',1.5)
+    }
+    get('guide').innerHTML=guide
+    render()
+  }
+  function coords(h,t,aimed){
+    const [a,b]=vector(h)
+    const lateral=side(h,low)*(aimed?98*(t*t-t):47*Math.pow(t,2.35))
+    return [x+a*r*(1-t)+b*lateral,y+b*r*(1-t)-a*lateral]
+  }
+  const trajectory=(h,percent,aimed=false)=>{
+    const end=aimed||h===low?1:1.115
+    const count=Math.ceil(percent*44)
+    const chain=['M'+point(h,r)]
+    for(let i=1;i<=count;i++)chain.push('L'+coords(h,end*percent*i/count,aimed))
+    return chain.join(' ')
+  }
+  function drawBall(){
+    const aimed=phase==='watch'||phase==='done'
+    const made=aimed||from===low
+    const t=Math.min(1,frac)
+    const u=(1.68*t-.68*t*t)
+    const [a,b]=coords(from,u*(made?1:1.115),aimed)
+    const scale=made?clamp(1-(frac-1)*8,0,1):1
+    get('ball').setAttribute('transform','translate('+a+' '+b+') scale('+scale+')')
+    get('roll').setAttribute('d',trajectory(from,u,aimed))
+    get('roll').setAttribute('stroke',made&&t>=1?'#bdffbc':'#f5fffb')
+  }
+  function render(){
+    const predicting=phase==='call'
+    const revealed=phase==='reveal'
+    const finished=phase==='done'
+    const playing=phase==='rolling'||phase==='watch'
+    const found=predicting||revealed||finished||phase==='watch'
+    const shift=side(6,low)
+    const aimX=x-98*shift
+    const pull=side(from,low)
+    let next=clamp(from-Math.sign(pull),4,8)
+    dots.forEach(b=>{
+      const h=+b.dataset.h
+      b.disabled=found||playing
+      b.dataset.try=found&&low===h?'found':found?(h===6?'now':'past'):from===h?'now':past.includes(h)?'done':'idle'
+    })
+    get('old').innerHTML=found?'':past.filter(h=>h!==from).map(h=>path(trajectory(h,1),'#dcf6da69',1.7,'2 4')).join('')
+    let axis=''
+    if(found){
+      const [a,b]=point(low,-58)
+      axis=path('M'+[a,b]+'L'+point(low,arc-24),'#ffc77e',2.2,'5 5')
+      if(low!==6){
+        axis+='<text class="g-high" x="'+(a+(a<x?-6:6))+'" y="'+(b-5)+'" text-anchor="'+(a<x?'end':'start')+'">HIGH</text>'
+      }
+    }
+    get('direction').innerHTML=axis
+    let line=path('M'+point(from,r)+'L'+[x,y],'#ffffff91',1.6,'3 5')
+    if(predicting)line=low===6?'':path('M'+point(6,r)+'L'+[x,y],'#ffffff9e',1.5,'3 5')
+    if(revealed||phase==='watch'||finished){
+      line=low===6?'':path('M'+point(6,r)+'L'+[aimX,y]+'H'+x,'#ffffffde',1.6,'4 4')+
+        '<circle cx="'+aimX+'" cy="'+y+'" r="5" fill="#10362a" stroke="#fff" stroke-width="2"/>'
+    }
+    get('line').innerHTML=line
+    if(predicting||revealed){
+      const [a,b]=point(6,r)
+      get('ball').setAttribute('transform','translate('+a+' '+b+')')
+      get('roll').setAttribute('d','')
+    }else drawBall()
+    const action=get('act')
+    action.hidden=predicting
+    action.disabled=playing
+    get('call').hidden=!predicting
+    set('title',found?'Low side at '+low+' o’clock':'Find straight uphill')
+    set('sub',found?'Gold marks the fall line':'3 ft from the cup · One even slope')
+    set('legend',found?'Your ball at 6 · Low side at '+low:phase==='start'?'Your ball at 6 o’clock':'Test putt from '+from+' o’clock')
+    let headline,desc,cta
+    if(phase==='start'){
+      headline='Where’s the straight uphill putt?'
+      desc='Tap a number to roll a ball at the center.'
+      cta='Roll from 6 o’clock'
+    }else if(playing){
+      headline=phase==='rolling'?'Rolling from '+from+' o’clock':'You called '+word(choice)+' · actual break '+word(shift)
+      desc=phase==='rolling'?'Starting at the center of the cup.':'Illustrative roll on the corrected start line.'
+      cta='Rolling…'
+    }else if(phase==='miss'){
+      headline='From '+from+', it broke '+word(pull)+'.'
+      desc='Move one spot '+word(pull)+' to look for straight uphill.'
+      cta='Try '+next+' o’clock'
+    }else if(predicting){
+      headline='You found straight uphill.'
+      desc='Back at 6, which way will your putt break?'
+    }else{
+      const correct=choice===Math.sign(shift)
+      headline = correct
+        ? (shift === 0 ? 'You called it. Straight uphill.' : 'You called it. It breaks ' + word(shift) + '.')
+        : 'You called ' + word(choice) + ' · actual break ' + word(shift)
+      desc=shift===0?'Start at the center of the cup.':'Start '+word(-shift)+' of the cup. The slope brings it back.'
+      cta=revealed?'Show corrected roll':'Try a new slope'
+    }
+    set('feedback',headline)
+    set('detail',desc)
+    if(cta)set('act',cta)
+    get('plot').setAttribute('aria-label',get('title').textContent+'. '+headline+' '+desc)
+    action.dataset.next=phase==='start'?6:next
+  }
+  function shoot(h,aimed=false){
+    if(phase==='rolling'||phase==='watch')return
+    if(phase==='miss'&&!past.includes(from))past.push(from)
+    phase=aimed?'watch':'rolling'
+    from=h;frac=0
+    render()
+    const start=performance.now()
+    const complete=()=>{
+      frac=1.15
+      phase=aimed?'done':from===low?'call':'miss'
+      render()
+    }
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){complete();return}
+    function frame(time){
+      frac=clamp((time-start)/850,0,1.15)
+      drawBall()
+      if(frac<1.15)anim=requestAnimationFrame(frame)
+      else complete()
+    }
+    cancelAnimationFrame(anim)
+    anim=requestAnimationFrame(frame)
+  }
+  dots.forEach(b=>b.addEventListener('click',()=>shoot(+b.dataset.h)))
+  app.querySelectorAll('[data-call]').forEach(b=>b.addEventListener('click',()=>{
+    if (phase !== 'call') return
+    choice = Number(b.dataset.call)
+    phase = 'reveal'
+    from = 6
+    frac = 0
+    render()
+    get('act').focus({preventScroll:true})
+  }))
+  get('act').addEventListener('click',()=>{
+    if(phase==='done'){
+      if(!bag.length){
+        bag=[4,5,6,7,8]
+        for(let i=4;i>0;i--){
+          const j=Math.floor(Math.random()*(i+1))
+          ;[bag[i],bag[j]]=[bag[j],bag[i]]
+        }
+        if(bag[0]===low)bag.push(bag.shift())
+      }
+      low=bag.shift()
+      phase='start';from=6;frac=0;past=[];choice=null
+      render()
+    } else if (phase === 'reveal') {
+      shoot(6, true)
+    } else if (phase === 'start' || phase === 'miss') {
+      shoot(Number(get('act').dataset.next))
+    }
+  })
+  resize()
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(resize).observe(get('map'))
+  else window.addEventListener('resize',resize)
+})()
+</script>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('caddie-v2')
+  const modes = Array.from(root.querySelectorAll('.caddie-nav button'))
+  modes.forEach(selected => selected.addEventListener('click', () => {
+    modes.forEach(button => {
+      const active = selected === button
+      button.setAttribute('aria-pressed', String(active))
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active
+    })
+    window.dispatchEvent(new Event('resize'))
+  }))
+})()
+</script>
+
+  <style>
+    #caddie-v2 {
+      --paper:#f8f3e7; --sand:#ede7d8; --deep-green:#172f25;
+      --fern:#284b39; --secondary-ink:#45594c; --rule:#dbd5c5;
+      --amber:#ffc77e; --body-face:'DM Sans',system-ui,sans-serif;
+      --title-face:'Fraunces',Georgia,serif;
+    }
+    #caddie-v2 .caddie-frame {background:var(--paper); color:var(--deep-green); color-scheme:light}
+    #caddie-v2 .caddie-header {
+      padding:15px 17px 10px; gap:11px;
+      font:650 clamp(19px, 6.4cqi, 26px)/1.1 var(--title-face);
+      letter-spacing:-.045em;
+    }
+    #caddie-v2 .caddie-header b {color:#4e6b52; font:inherit}
+    #caddie-v2 .caddie-mark {width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--deep-green);position:relative}
+    #caddie-v2 .caddie-mark::before {
+      content:"";position:absolute;inset:8px 7px 8px 7px;
+      background:var(--amber);
+      clip-path:polygon(50% 0%,100% 100%,0% 100%,50% 0%,50% 15%,14% 91%,86% 91%,50% 15%);
+    }
+    #caddie-v2 .caddie-mark::after {content:"";position:absolute;left:17px;bottom:9px;width:6px;height:6px;border-radius:50%;background:#fffaeb;box-shadow:0 0 0 2px var(--deep-green)}
+    #caddie-v2 .caddie-nav {gap:8px;padding:0 15px 10px}
+    #caddie-v2 .caddie-nav button {border:0;border-radius:9px;color:var(--secondary-ink);background:#efe9dc;min-height:44px;font:700 14px var(--body-face)}
+    #caddie-v2 .caddie-nav [aria-pressed="true"] {background:var(--deep-green);color:#fffaf0}
+    #caddie-v2 .ctp-body {
+      --deep:var(--paper);--panel:var(--sand);--mint:var(--fern);--ink:var(--deep-green);
+      --dim:var(--secondary-ink);--line:var(--rule);--gold:var(--amber);color-scheme:light;
+    }
+    #caddie-v2 .g-app {
+      --base:var(--paper);--muted:var(--secondary-ink);--light:var(--deep-green);
+      --mint:var(--fern);--button:var(--sand);--gold:var(--amber);color-scheme:light;
+    }
+    #caddie-v2 .ctp-green, #caddie-v2 .g-field {
+      color:#fffaf0;
+      background:linear-gradient(160deg,#142d21 1%,#233d2c73 59%,#112e1e6b),
+        repeating-linear-gradient(115deg,#fff5d107 0 30px,#10251a12 30px 60px),
+        radial-gradient(ellipse at 52% 64%,#567548,#2b4936 82%);
+    }
+    #caddie-v2 .ctp-green::before {background:linear-gradient(#142e2405 26%,#112a1b30)}
+    #caddie-v2 .ctp-title, #caddie-v2 .g-title {
+      font-family:var(--title-face);font-size:clamp(24px, 7.4cqi, 31px);font-weight:650;letter-spacing:-.035em;
+    }
+    #caddie-v2 .ctp-subtitle, #caddie-v2 .g-sub, #caddie-v2 .ctp-mapnote, #caddie-v2 .g-foot {color:#f3ebd6;font-family:var(--body-face)}
+    #caddie-v2 .ctp-roll {color:#fffaf0;background:#1b372bd9;border-color:#eee6c36b;font-weight:700}
+    #caddie-v2 .ctp-label {font-weight:800;font-size:14px;color:var(--deep-green);letter-spacing:-.015em}
+    #caddie-v2 .ctp-label span {font:650 13px var(--body-face);color:var(--secondary-ink);white-space:nowrap}
+    #caddie-v2 .ctp-counter {border:1px solid var(--rule);border-radius:11px;background:#fffaf0}
+    #caddie-v2 .ctp-counter output {
+      font:800 clamp(23px, 7cqi, 29px)/1 var(--body-face);
+      font-variant-numeric:tabular-nums;letter-spacing:-.035em;color:var(--deep-green);
+    }
+    #caddie-v2 .ctp-counter button {font:650 21px var(--body-face);color:var(--fern);min-height:49px}
+    #caddie-v2 .ctp-counter button:enabled:hover {background:#efeadc}
+    #caddie-v2 .ctp-choices button[aria-pressed="true"] {background:var(--deep-green);color:#fffaf0;border-color:var(--deep-green)}
+    #caddie-v2 .ctp-settings {color:var(--secondary-ink)}
+    #caddie-v2 .ctp-main, #caddie-v2 .g-primary {background:var(--amber);color:#292e21}
+    #caddie-v2 .g-primary:disabled {background:#e8d3b7;color:#465142}
+    #caddie-v2 .g-main {font-family:var(--title-face);font-weight:650;font-size:19px}
+    #caddie-v2 .g-dot {font:800 18px var(--body-face);background:#263f31;border-color:#fbefd979}
+    #caddie-v2 .g-dot[data-try="now"] {background:#fffaf0;color:var(--deep-green)}
+    #caddie-v2 .g-dot[data-try="found"] {background:var(--amber);color:var(--deep-green)}
+    #caddie-v2 .ctp-body, #caddie-v2 .g-app {width:100%;border-radius:0;box-shadow:none}
+    #caddie-v2 .ctp-row>span {flex-basis:57px;white-space:nowrap}
+    #caddie-v2 button:focus-visible {outline:2px solid #ac6418;outline-offset:-3px}
+    #caddie-v2 .caddie-frame {container-type:inline-size}
+    @container (max-width:355px) {
+      #caddie-v2 .caddie-header {font-size:22px}
+      #caddie-v2 .ctp-label {font-size:13px}
+      #caddie-v2 .ctp-label span {font-size:12px}
+    }
+    #caddie-v2 [data-field="side"] {grid-template-columns:repeat(4,minmax(0,1fr))}
+    #caddie-v2 [data-field="side"] button {font-size:clamp(11px,3.4cqi,14px);padding-inline:2px}
+    #caddie-v2 .ctp-clock {position:relative;height:194px;max-width:300px;margin:auto;text-align:center}
+    #caddie-v2 .ctp-clock-outline {position:absolute;top:23px;left:50%;transform:translateX(-50%);height:108px;width:108px;border:1px dashed #f5ead6b3;border-radius:50%;color:#f8f3e7;font-size:13px;padding-top:6px}
+    #caddie-v2 .ctp-clock-outline i {position:absolute;left:50%;top:50%;translate:-50% -50%;height:18px;width:24px;border:2px solid #faf0d7;border-radius:50%;background:#0a2016}
+    #caddie-v2 .ctp-clock-options button {position:absolute;top:98px;min-width:44px;background:#263f31;color:#fffaf0;border:1px solid #fbefd979;border-radius:50%;font-size:17px;font-weight:800;left:50%;translate:-50% 0;padding:0}
+    #caddie-v2 .ctp-clock-options button:first-child {margin-left:-57px}
+    #caddie-v2 .ctp-clock-options button:last-child {margin-left:57px}
+    #caddie-v2 .ctp-clock-options button:nth-child(2) {top:122px}
+    #caddie-v2 .ctp-clock-ball {position:absolute;top:171px;left:0;right:0;font-size:13px;color:#f3ebd6}
+    #caddie-v2 .ctp-slope-row button {min-height:49px;flex-direction:column;gap:1px;font-size:clamp(11px,3.55cqi,14px);line-height:1.12}
+    #caddie-v2 .ctp-slope-row small {font-size:12px;font-weight:600;color:#45594c}
+    #caddie-v2 .ctp-slope-row button[aria-pressed="true"] small {color:#e5eadc}
+    #caddie-v2 .field-log {border-top:1px solid var(--rule);margin-top:10px;padding-top:7px}
+    #caddie-v2 .field-log summary {padding:10px 2px;font-weight:700}
+    #caddie-v2 .field-log summary span {float:right;color:var(--secondary-ink);font-size:13px;font-weight:600}
+    #caddie-v2 .field-log form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    #caddie-v2 .field-log label {display:grid;gap:4px;font-size:13px;font-weight:700}
+    #caddie-v2 .field-log select {width:100%;min-height:44px;background:#fffaf0;border:1px solid var(--rule);border-radius:7px;padding:0 5px;font-size:16px}
+    #caddie-v2 #ctp-log-add {grid-column:1/-1;background:var(--deep-green);color:#fffaf0}
+    #caddie-v2 #ctp-log-status,#caddie-v2 #ctp-log-history {font:500 13px/1.45 var(--body-face);color:var(--secondary-ink)}
+    #caddie-v2 #ctp-log-status {padding:6px 0}
+    #caddie-v2 #ctp-log-history {white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 8px}
+    #caddie-v2 [data-field="slope"] {grid-template-columns:repeat(4,minmax(0,1fr))}
+    #caddie-v2 #ctp-steps {
+      appearance:textfield;border:0;background:transparent;text-align:center;
+      width:100%;font:800 clamp(19px,6cqi,26px)/1 var(--body-face);font-variant-numeric:tabular-nums;
+    }
+    #caddie-v2 #ctp-steps::-webkit-inner-spin-button,#caddie-v2 #ctp-steps::-webkit-outer-spin-button {appearance:none;margin:0}
+    #caddie-v2 .ctp-actions {display:grid;grid-template-columns:auto 1fr;gap:8px}
+    #caddie-v2 #ctp-new {background:var(--sand);color:var(--deep-green)}
+    #caddie-v2 #ctp-confirm[aria-pressed="true"] {opacity:1}
+    #caddie-v2 .ctp-confidence {color:#ffe2a3;font-size:13px;margin:5px auto 0}
+    #caddie-v2 .ctp-green:has(.ctp-drawing[hidden]):not(:has(.ctp-clock:not([hidden]))) {padding-bottom:18px}
+    #caddie-v2 #ctp-log-read {font-size:13px;color:var(--secondary-ink);margin-bottom:8px}
+  </style>
+<footer style="text-align:center;margin:1rem auto 1.5rem;font:600 .875rem system-ui">
+  <a href="./legacy-scorecard.html" style="color:#284b39">Open classic scorecard and double breakers</a>
+</footer>
+<script src="./register-service-worker.js" defer></script>
 </body>
 </html>
