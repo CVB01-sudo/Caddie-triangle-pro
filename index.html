@@ -8,8 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Caddie Pro">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" type="image/png" href="./favicon.png">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" href="./caddie-icon-v3-48.png">
+<link rel="apple-touch-icon" href="./caddie-icon-v3-180.png">
 
 <style>body{margin:0;padding:0 8px;background:#eee9df}button:focus-visible,select:focus-visible{outline:2px solid #ac6418}</style>
 </head>
@@ -34,7 +34,7 @@
     <style>
   </style>
   <div class="caddie-frame">
-    <div class="caddie-header"><span class="caddie-mark" aria-hidden="true"></span><span>Caddie Triangle <b>Pro</b></span></div>
+    <div class="caddie-header"><img class="caddie-mark" src="./caddie-icon-v3-48.png" width="40" height="40" alt=""><span>Caddie Triangle <b>Pro</b></span></div>
     <div class="caddie-nav" role="group" aria-label="Caddie mode">
       <button type="button" aria-controls="ctp-practice" aria-pressed="true">Quick Read</button>
       <button type="button" aria-controls="ctp-straight" aria-pressed="false">Practice</button>
@@ -944,13 +944,7 @@
       letter-spacing:-.045em;
     }
     #caddie-v2 .caddie-header b {color:#4e6b52; font:inherit}
-    #caddie-v2 .caddie-mark {width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:var(--deep-green);position:relative}
-    #caddie-v2 .caddie-mark::before {
-      content:"";position:absolute;inset:8px 7px 8px 7px;
-      background:var(--amber);
-      clip-path:polygon(50% 0%,100% 100%,0% 100%,50% 0%,50% 15%,14% 91%,86% 91%,50% 15%);
-    }
-    #caddie-v2 .caddie-mark::after {content:"";position:absolute;left:17px;bottom:9px;width:6px;height:6px;border-radius:50%;background:#fffaeb;box-shadow:0 0 0 2px var(--deep-green)}
+    #caddie-v2 .caddie-mark {width:40px;height:40px;flex:0 0 40px;border-radius:10px;display:block}
     #caddie-v2 .caddie-nav {gap:8px;padding:0 15px 10px}
     #caddie-v2 .caddie-nav button {border:0;border-radius:9px;color:var(--secondary-ink);background:#efe9dc;min-height:44px;font:700 14px var(--body-face)}
     #caddie-v2 .caddie-nav [aria-pressed="true"] {background:var(--deep-green);color:#fffaf0}

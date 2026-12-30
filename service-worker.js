@@ -1,8 +1,8 @@
 // Caddie Triangle Pro — service worker
 // App-shell precache + runtime caching so the app installs and works offline.
 // Bump CACHE_VERSION whenever the precached assets change to force an update.
-const CACHE_VERSION = 'caddie-pro-beta-shell-v2';
-const RUNTIME_CACHE = 'caddie-pro-beta-runtime-v2';
+const CACHE_VERSION = 'caddie-pro-beta-shell-v3';
+const RUNTIME_CACHE = 'caddie-pro-beta-runtime-v3';
 
 // Paths are relative to the service worker's scope (this folder), so it works
 // both locally and under the GitHub Pages subpath.
@@ -15,10 +15,10 @@ const APP_SHELL = [
   './styles.css',
   './app.js',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './apple-touch-icon.png',
-  './favicon.png',
+  './caddie-icon-v3-192.png',
+  './caddie-icon-v3-512.png',
+  './caddie-icon-v3-180.png',
+  './caddie-icon-v3-48.png',
 ];
 
 self.addEventListener('install', (event) => {
