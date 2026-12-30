@@ -4,7 +4,7 @@
   "private": true,
   "description": "Green-reading caddie: triangle putt reads, break calculator, and putting scorecard.",
   "scripts": {
-    "test": "node test/verify-math.js .",
+    "test": "node test/verify-math.js . && node test/verify-beta.js",
     "calibrate": "node tools/calibrate.js"
   }
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-caddie-release="v5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -148,13 +148,22 @@
       </svg>
       <span class="ctp-mapnote" id="ctp-mapnote">Illustrative roll</span>
       <div id="ctp-clock" class="ctp-clock" hidden>
-        <div class="ctp-clock-outline" aria-hidden="true"><span>12</span><i></i></div>
+        <div class="ctp-clock-outline" aria-hidden="true"><i></i></div>
         <div class="ctp-clock-options" role="group" aria-label="Choose the low edge of the cup">
-          <button type="button" data-clock-side="-1" aria-label="7 o’clock, low side left">7</button>
-          <button type="button" data-clock-side="0" aria-label="6 o’clock, straight along the fall line">6</button>
-          <button type="button" data-clock-side="1" aria-label="5 o’clock, low side right">5</button>
+          <button type="button" data-clock-hour="12" aria-label="Low point at 12 o’clock">12</button>
+          <button type="button" data-clock-hour="1" aria-label="Low point at 1 o’clock">1</button>
+          <button type="button" data-clock-hour="2" aria-label="Low point at 2 o’clock">2</button>
+          <button type="button" data-clock-hour="3" aria-label="Low point at 3 o’clock">3</button>
+          <button type="button" data-clock-hour="4" aria-label="Low point at 4 o’clock">4</button>
+          <button type="button" data-clock-hour="5" aria-label="Low point at 5 o’clock">5</button>
+          <button type="button" data-clock-hour="6" aria-label="Low point at 6 o’clock">6</button>
+          <button type="button" data-clock-hour="7" aria-label="Low point at 7 o’clock">7</button>
+          <button type="button" data-clock-hour="8" aria-label="Low point at 8 o’clock">8</button>
+          <button type="button" data-clock-hour="9" aria-label="Low point at 9 o’clock">9</button>
+          <button type="button" data-clock-hour="10" aria-label="Low point at 10 o’clock">10</button>
+          <button type="button" data-clock-hour="11" aria-label="Low point at 11 o’clock">11</button>
         </div>
-        <div class="ctp-clock-ball">Your ball at 6</div>
+        <div class="ctp-clock-ball">Your ball at 6 o’clock</div>
       </div>
       <button type="button" class="ctp-roll" id="ctp-roll"><i data-lucide="play" aria-hidden="true"></i><span id="ctp-roll-label">Roll it</span></button>
     </div>
@@ -186,11 +195,12 @@
             <button type="button" data-val="3.5"><span>Strong</span><small>3.5%</small></button>
           </div>
         </div>
-        <div class="ctp-row"><span>Low side</span>
+        <div class="ctp-row"><span>Cup low point</span>
           <div class="ctp-choices" role="group" aria-label="Cup low side, looking from ball to hole" data-field="side">
-            <button type="button" data-val="-1">Left</button><button type="button" data-val="0">Straight</button><button type="button" data-val="1">Right</button><button type="button" data-val="unsure" aria-controls="ctp-clock">Unsure</button>
+            <button type="button" data-val="-1">Left</button><button type="button" data-val="0">On line</button><button type="button" data-val="1">Right</button><button type="button" data-val="unsure" aria-controls="ctp-clock">Unsure</button>
           </div>
         </div>
+        <button type="button" class="clock-toggle" id="ctp-clock-toggle" aria-controls="ctp-clock" aria-expanded="false">Show cup clock</button>
         <div class="ctp-row"><span>Grade</span>
           <div class="ctp-choices" role="group" aria-label="Putt direction" data-field="grade">
             <button type="button" data-val="0">Uphill</button><button type="button" data-val="1">Level</button><button type="button" data-val="2">Downhill</button>
@@ -218,6 +228,11 @@
             </div>
           </div>
         </div>
+        <div class="ctp-manual" id="ctp-manual" hidden>
+          <label for="ctp-manual-aim">Your aim from center cup</label>
+          <div><select id="ctp-manual-side" aria-label="Aim direction"><option value="">Choose direction</option><option value="0">Center</option><option value="-1">Left</option><option value="1">Right</option></select>
+          <input type="number" id="ctp-manual-aim" aria-label="Aim in inches" min="0.1" max="999" step="0.1" inputmode="decimal" placeholder="Inches"></div>
+        </div>
         <div class="ctp-actions">
           <button type="button" id="ctp-new">New putt</button>
           <button type="button" class="ctp-main" id="ctp-confirm" aria-pressed="false">Confirm your spot</button>
@@ -226,28 +241,51 @@
         <details class="field-log">
           <summary>Practice log <span id="ctp-log-count">0 today</span></summary>
           <div id="ctp-log-read" aria-live="polite"></div>
-          <form id="ctp-log-form">
+          <form id="ctp-log-form" hidden>
             <label>Start line<select id="ctp-log-start">
               <option value="">Unsure</option><option>On line</option><option>Left of line</option><option>Right of line</option>
             </select></label>
-            <label>Finish<select id="ctp-log-finish" required>
-              <option value="">Choose outcome</option><option>Made</option><option>Short</option><option>Long</option><option>Hole-high, low side</option><option>Hole-high, high side</option><option>Other</option>
+            <label>Leave<select id="ctp-log-pace" required>
+              <option value="">Choose leave</option><option>Made</option><option>Short</option><option>Hole high</option><option>Long</option>
             </select></label>
+            <label>Miss side<select id="ctp-log-side">
+              <option value="">Unsure</option><option>Low</option><option>High</option><option>On line</option>
+            </select></label>
+            <label>Leave distance (in)<input id="ctp-log-leave" type="number" min="0" max="972" step=".1" inputmode="decimal" placeholder="Optional"></label>
+            <details class="field-full">
+              <summary>Calibration measurement</summary>
+              <p class="field-help">Use repeat putts with a marked start. Enter the sideways miss as the ball passed the cup.</p>
+              <label>Miss at cup (in)<input id="ctp-log-miss" type="number" min="0" max="120" step=".1" inputmode="decimal" placeholder="Optional"></label>
+              <label class="field-check"><input type="checkbox" id="ctp-log-repeated"> Matched intended pace on a repeat putt</label>
+            </details>
             <label>Photo <input type="file" id="ctp-photo" accept="image/*" capture="environment"></label>
             <label>Video <input type="file" id="ctp-video" accept="video/*" capture="environment"></label>
+            <div id="ctp-log-attachments" class="field-full"></div>
             <p class="field-help field-full">Optional. Aim for one photo and a 5–10 second clip. 40 MB combined.</p>
-            <button type="button" id="ctp-log-add">Log putt</button>
+            <button type="submit" id="ctp-log-add">Log putt</button>
+            <button type="button" id="ctp-log-discard">Discard draft</button>
+            <div id="ctp-log-discard-check" class="field-full" hidden>
+              <p>Discard this confirmed read and its attachments?</p>
+              <button type="button" id="ctp-log-discard-yes">Discard</button>
+              <button type="button" id="ctp-log-discard-no">Keep draft</button>
+            </div>
           </form>
           <div id="ctp-log-status" aria-live="polite"></div>
-          <pre id="ctp-log-history" aria-label="Today's practice results" hidden></pre>
-          <div id="ctp-log-media"></div>
-          <button type="button" id="ctp-log-export" hidden>Export today’s log (JSON)</button>
+          <div id="ctp-log-sessions" hidden>
+            <label>Practice day<select id="ctp-log-date"></select></label>
+            <ol id="ctp-log-history"></ol>
+            <button type="button" id="ctp-log-export">Save log JSON</button>
+            <button type="button" id="ctp-log-pack">Prepare ZIP with media</button>
+            <button type="button" id="ctp-log-share" hidden>Save or share ZIP</button>
+          </div>
         </details>
       </div>
     </div>
   </section>
 </div>
-<script src="./field-capture.js"></script>
+<script src="./quick-read-math.js?v=5"></script>
+<script src="./field-capture.js?v=5"></script>
+<script src="./field-log.js?v=5"></script>
 <script>
 (() => {
   const root=document.getElementById('ctp-practice')
@@ -256,59 +294,17 @@
   const put=(id,s)=>{el(id).textContent=s}
   const show=(id,yes)=>{el(id).hidden=!yes}
   const clamp=(x,lo,hi)=>Math.max(lo,Math.min(x,hi))
-  const fmt = x => (Math.round(x * 10) / 10).toString()
-  const cup=4.25
-  const slopeSpeed=[.8,1,1.25,1.5], gradeFactor=[.7,1,1.35], grainFactor=[.9,1,1.15], intentFactor=[1.1,1,.92]
-  const gradeName=['Uphill','Level','Downhill'], speedName=['8','10','12','13+'], grainName=['With','Across','Against'], paceName=['Die it','Normal','Firm']
-  const read = {steps: null, slope: null, side: null, grade: null, speed: 1, grain: 1, pace: 1}
+  const {MODEL_VERSION, fmt, feet, spotDistance, estimate, conflict, clockSide, missingInputs, target, cue,
+    conditions, intentFactor} = window.CaddieMath
+  const heading = aim => aim ? 'Aim about <em>' + target(aim) + '</em>' : 'Aim <em>center cup</em>'
+  const read = {steps: null, slope: null, side: null, lowPoint: null, grade: null, speed: 1, grain: 1, pace: 1}
   const distanceInput = el('steps')
-  const fieldCapture = window.CaddieFieldCapture
-  let savingPutt = false
-  const proximityBands = [[6, 8, .65, .75], [10, 12, .75, .85], [15, 18, .85, 1]]
+
   let confirmedRead = null
-  let pendingPutt = null
-  const feet = p => p.steps * 27 / 10
-  const spotDistance = p => feet(p) < 2.7 ? 1 : 2
-  function proximityFactor(distance) {
-    for (const [start, end, from, to] of proximityBands) {
-      if (distance <= start) return from
-      if (distance < end) return from + (to - from) * (distance - start) / (end - start)
-    }
-    return 1
-  }
-  function estimate(p) {
-    if (!p.side || !p.slope) return {aim: 0, capped: false}
-    const distance = feet(p)
-    const raw = distance * (p.slope / 2) * slopeSpeed[p.speed] * gradeFactor[p.grade]
-      * grainFactor[p.grain] * proximityFactor(distance) * intentFactor[p.pace]
-    const limit = distance * 12 * .30
-    return {aim: -p.side * Math.min(raw, limit), capped: raw > limit}
-  }
-  function missingInputs(p) {
-    const missing = []
-    if (p.steps === null) missing.push('steps')
-    if (p.grade === null) missing.push('grade')
-    if (p.slope === 0 || p.side === 0) return missing
-    if (p.slope === null) missing.push('side slope')
-    if (p.side !== -1 && p.side !== 1) missing.push('low side')
-    return missing
-  }
-  function target(inches) {
-    if(!inches) return 'Center cup'
-    const n=Math.round(Math.abs(inches)*2/cup)/2
-    const word=inches<0?' left':' right'
-    if(n===0) return fmt(Math.abs(inches))+'″'+word
-    const val=n%.5===0 && n%1!==0?((n<1?'':Math.floor(n))+'½'):n
-    return val+(n<=1?' cup':' cups')+word
-  }
-  const heading = inches => inches ? 'Aim about <em>' + target(inches) + '</em>' : 'Aim <em>center cup</em>'
-  const conditions=p=>'Stimp '+speedName[p.speed]+' · '+grainName[p.grain]+' grain · '+paceName[p.pace]
-  function cue(p, aim) {
-    if(!aim) return feet(p)>30?'Straight start · Finish within 3 ft':'Straight start · '+paceName[p.pace]+' pace'
-    const initial=spotDistance(p)*Math.abs(aim)/feet(p)
-    const dir=aim<0?'left':'right'
-    return 'At '+spotDistance(p)+' ft, start '+fmt(initial)+'″ '+dir+(feet(p)>30?' · 3 ft leave goal':'')
-  }
+  let clockOpen = false
+  let manualAim = null
+  const log = window.CaddieFieldLog
+  const activeEstimate = () => missingInputs(read).length || conflict(read) ? null : estimate(read)
   let rollFrame = 0
   let pathFrame = 0
   let rolling = false
@@ -353,7 +349,7 @@
     stopRoll()
     cancelAnimationFrame(pathFrame)
     const svg=el('drawing'),w=svg.clientWidth,h=svg.clientHeight
-    if (!w || !h || missingInputs(read).length) return
+    if (!w || !h || !activeEstimate() || activeEstimate().capped) return
     svg.setAttribute('viewBox','0 0 '+w+' '+h)
     const p = read, {aim} = estimate(read)
     const C=w/2,T=54,B=h-27
@@ -425,23 +421,26 @@
     put('mult', pct === 0 ? 'Baseline' : (pct > 0 ? '+' : '−') + Math.abs(pct) + '% break')
 
     const missing = missingInputs(read)
-    const ready = missing.length === 0
-    const needsClock = read.side === 'unsure' && read.slope !== 0
+    const issue = conflict(read)
+    const result = activeEstimate()
+    const ready = Boolean(result && !result.capped)
+    const needsClock = clockOpen
     show('clock', needsClock)
-    el('drawing').toggleAttribute('hidden', !ready)
-    show('roll', ready)
-    show('mapnote', ready)
-    el('confirm').disabled = !ready || Boolean(confirmedRead)
+    el('clock-toggle').setAttribute('aria-expanded', String(needsClock))
+    put('clock-toggle', needsClock ? 'Hide cup clock' : read.lowPoint ? 'Low point at ' + read.lowPoint + ' o’clock · Change' : 'Show cup clock')
+    el('drawing').toggleAttribute('hidden', !ready || needsClock)
+    show('roll', ready && !needsClock)
+    show('mapnote', ready && !needsClock)
+    const manualField = el('manual-aim')
+    const direction = el('manual-side').value === '' ? null : Number(el('manual-side').value)
+    manualField.disabled = direction === 0
+    manualAim = direction === null ? null : direction === 0 ? 0 : manualField.value && manualField.validity.valid ? direction * manualField.valueAsNumber : null
+    show('manual', Boolean(result?.capped))
+    el('confirm').disabled = Boolean(log.hasDraft() || log.isBusy() || !(ready || result?.capped && manualAim !== null))
     el('confirm').setAttribute('aria-pressed', String(Boolean(confirmedRead)))
-    put('confirm', confirmedRead ? 'Spot confirmed' : pendingPutt ? 'Confirm new spot' : 'Confirm your spot')
-    put('confirm-note', confirmedRead ? 'Match the gold marker to a spot from behind the ball.' : '')
+    put('confirm', log.hasDraft() ? 'Putt awaiting log' : result?.capped ? 'Confirm my aim' : 'Confirm your spot')
+    put('confirm-note', confirmedRead ? 'Match your start line from behind the ball.' : '')
     show('confirm-note', Boolean(confirmedRead))
-    el('log-add').disabled = !pendingPutt || savingPutt
-    put('log-read', pendingPutt
-      ? 'Confirmed · ' + fmt(pendingPutt.distanceFt) + ' ft · ' + target(pendingPutt.signedAimInches)
-      : 'Confirm your spot before hitting the putt to save the read.')
-
-    const result = ready ? estimate(read) : null
     show('confidence', Boolean(result?.capped))
     if (ready) {
       el('title').innerHTML = heading(result.aim)
@@ -450,16 +449,17 @@
     } else {
       stopRoll()
       cancelAnimationFrame(pathFrame)
-      put('title', needsClock ? 'Find the low edge' : 'Set up your putt')
-      put('cue', needsClock
-        ? 'From behind the ball, where would water roll off the cup?'
-        : 'Set ' + missing.join(', ') + ' to get an aim.')
+      put('title', result?.capped ? 'Choose your own aim' : issue ? 'Check your read' : needsClock ? 'Find the low edge' : 'Set up your putt')
+      put('cue', result?.capped ? 'This read is outside the model’s range. Record the target you choose.'
+        : issue || (needsClock ? 'From behind the ball, where would water roll off the cup?' : 'Set ' + missing.join(', ') + ' to get an aim.'))
     }
     renderSelected()
   }
 
   function updateRead(animate = true) {
     confirmedRead = null
+    el('manual-side').value = ''
+    el('manual-aim').value = ''
     quick(animate)
   }
 
@@ -471,48 +471,70 @@
     if (read.steps === null && distanceInput.value) distanceInput.reportValidity()
   })
 
+  el('manual-side').addEventListener('change', () => quick())
+  el('manual-aim').addEventListener('input', () => quick())
   root.addEventListener('click', event => {
     const button = event.target.closest('button')
     if (!button || button.disabled || !root.contains(button)) return
     const data = button.dataset
     if (data.add) {
+      if (data.key === 'steps' && read.steps === null && distanceInput.value) {
+        distanceInput.reportValidity()
+        return
+      }
       const value = (read[data.key] ?? 0) + Number(data.add)
       read[data.key] = value
       if (data.key === 'steps') distanceInput.value = value
       updateRead()
       return
     }
-    if (data.clockSide !== undefined) {
-      read.side = Number(data.clockSide)
+    if (button.id === 'ctp-clock-toggle') {
+      const close = clockOpen
+      clockOpen = !close
+      quick()
+      if (!close) root.querySelector('[data-clock-hour="12"]').focus({preventScroll:true})
+      return
+    }
+    if (data.clockHour !== undefined) {
+      read.lowPoint = Number(data.clockHour)
+      read.side = clockSide(read.lowPoint)
+      clockOpen = false
       updateRead(false)
-      const selectedSide = root.querySelector('[data-field="side"] [data-val="'+read.side+'"]')
-      selectedSide.focus({preventScroll:true})
+      el('clock-toggle').focus({preventScroll:true})
       return
     }
     if (data.val !== undefined) {
       const key = button.closest('[data-field]').dataset.field
       read[key] = data.val === 'unsure' ? data.val : Number(data.val)
+      if (key === 'side') { read.lowPoint = null; clockOpen = data.val === 'unsure' }
       updateRead()
+      if (key === 'side' && clockOpen) root.querySelector('[data-clock-hour="12"]').focus({preventScroll:true})
       return
     }
     if (button.id === 'ctp-new') {
-      Object.assign(read, {steps: null, slope: null, side: null, grade: null})
+      if (log.hasDraft() || log.isBusy()) { log.showDraft(); return }
+      Object.assign(read, {steps: null, slope: null, side: null, lowPoint: null, grade: null})
+      clockOpen = false
       distanceInput.value = ''
       updateRead(false)
       return
     }
     if (button.id === 'ctp-roll') roll()
     if (button.id === 'ctp-confirm') {
-      const result = estimate(read)
-      confirmedRead = {
+      const result = activeEstimate()
+      if (!result || (result.capped && manualAim === null)) return
+      const snapshot = {
         ...read,
         distanceFt: feet(read),
-        signedAimInches: result.aim,
-        capped: result.capped
+        signedAimInches: result.capped ? manualAim : result.aim,
+        capped: result.capped,
+        aimSource: result.capped ? 'manual' : 'model',
+        modelVersion: MODEL_VERSION
       }
-      pendingPutt = confirmedRead
-      el('log-form').reset()
-      quick()
+      log.confirm(snapshot).then(saved => {
+        if (saved) confirmedRead = snapshot
+        quick()
+      })
     }
     if (button.id === 'ctp-settings') {
       const expanded = el('opts').hidden
@@ -520,86 +542,11 @@
       button.setAttribute('aria-expanded', String(expanded))
     }
   })
-  const now = new Date()
-  const day = now.toLocaleDateString('en-CA')
-  const storageKey = 'caddie-triangle-practice-v1:' + day
-  let records = []
-  let persistent = true
-  try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) || '[]')
-    if (Array.isArray(stored)) records = stored.filter(record => typeof record.summary === 'string')
-  } catch {
-    persistent = false
-  }
-
-  function refreshLog(message) {
-    put('log-count', records.length + ' today')
-    show('log-history', records.length > 0)
-    put('log-history', records.map(record => record.summary).join('\n'))
-    show('log-export', records.length > 0)
-    el('log-media').replaceChildren()
-    records.forEach((record, index) => {
-      if (!Array.isArray(record.media)) return
-      record.media.forEach((attachment, fileIndex) => {
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.textContent = 'Putt ' + (index + 1) + ' · Save ' + attachment.kind
-        button.addEventListener('click', () => {
-          fieldCapture.downloadMedia(record.id, fileIndex).catch(error => {
-            put('log-status', error?.message || 'Could not open the attachment.')
-          })
-        })
-        el('log-media').append(button)
-      })
-    })
-    put('log-status', message || (persistent ? 'Saved in this browser' : 'Keep this preview open to retain the log.'))
-  }
-  el('log-export').addEventListener('click', () => {
-    const json = JSON.stringify({date: day, version: 2, putts: records}, null, 2)
-    fieldCapture.download(new Blob([json], {type: 'application/json'}), 'caddie-practice-' + day + '.json')
-  })
-  el('log-add').addEventListener('click', async () => {
-    if (!el('log-finish').reportValidity()) return
-    const finish = el('log-finish').value
-    if (!pendingPutt || !finish || savingPutt) return
-    const snapshot = pendingPutt
-    const id = crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)
-    const start = el('log-start').value || 'Start unsure'
-    savingPutt = true
-    el('log-add').disabled = true
-    let media
-    try {
-      media = await fieldCapture.storeMedia(id)
-    } catch (error) {
-      savingPutt = false
-      quick()
-      put('log-status', error?.message || 'Could not save media. Retry or clear the attachment and log the putt.')
-      return
-    }
-    savingPutt = false
-    records.push({
-      ...snapshot, id, media,
-      loggedAt: new Date().toISOString(),
-      start, finish,
-      summary: fmt(snapshot.distanceFt) + ' ft · ' + target(snapshot.signedAimInches) + ' · ' + start + ' · ' + finish
-    })
-    if (pendingPutt === snapshot) {
-      pendingPutt = null
-      if (confirmedRead === snapshot) confirmedRead = null
-      el('log-form').reset()
-    }
-    if (persistent) {
-      try { localStorage.setItem(storageKey, JSON.stringify(records)) }
-      catch { persistent = false }
-    }
-    quick()
-    refreshLog(persistent ? 'Putt saved in this browser.' : 'Putt logged. Keep this preview open to retain it.')
-  })
-  refreshLog()
+  log.init(root, () => { if (!log.hasDraft()) confirmedRead = null; quick() })
   quick()
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(() => {
-      if (!root.hidden && !missingInputs(read).length) draw()
+      if (!root.hidden && activeEstimate() && !activeEstimate().capped) draw()
     }).observe(el('drawing'))
   } else window.addEventListener('resize', () => draw())
 })()
@@ -856,6 +803,7 @@
       frac=1.15
       phase=aimed?'done':from===low?'call':'miss'
       render()
+      if (phase === 'call') get('call').querySelector('button').focus({preventScroll:true})
     }
     if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){complete();return}
     function frame(time){
@@ -984,14 +932,27 @@
     }
     #caddie-v2 [data-field="side"] {grid-template-columns:repeat(4,minmax(0,1fr))}
     #caddie-v2 [data-field="side"] button {font-size:clamp(11px,3.4cqi,14px);padding-inline:2px}
-    #caddie-v2 .ctp-clock {position:relative;height:194px;max-width:300px;margin:auto;text-align:center}
-    #caddie-v2 .ctp-clock-outline {position:absolute;top:23px;left:50%;transform:translateX(-50%);height:108px;width:108px;border:1px dashed #f5ead6b3;border-radius:50%;color:#f8f3e7;font-size:13px;padding-top:6px}
+    #caddie-v2 .ctp-clock {position:relative;height:253px;width:100%;margin:auto;text-align:center}
+    #caddie-v2 .ctp-clock-outline {position:absolute;top:45px;left:50%;transform:translateX(-50%);height:156px;width:156px;border:1px dashed #f5ead6b3;border-radius:50%}
     #caddie-v2 .ctp-clock-outline i {position:absolute;left:50%;top:50%;translate:-50% -50%;height:18px;width:24px;border:2px solid #faf0d7;border-radius:50%;background:#0a2016}
-    #caddie-v2 .ctp-clock-options button {position:absolute;top:98px;min-width:44px;background:#263f31;color:#fffaf0;border:1px solid #fbefd979;border-radius:50%;font-size:17px;font-weight:800;left:50%;translate:-50% 0;padding:0}
-    #caddie-v2 .ctp-clock-options button:first-child {margin-left:-57px}
-    #caddie-v2 .ctp-clock-options button:last-child {margin-left:57px}
-    #caddie-v2 .ctp-clock-options button:nth-child(2) {top:122px}
-    #caddie-v2 .ctp-clock-ball {position:absolute;top:171px;left:0;right:0;font-size:13px;color:#f3ebd6}
+    #caddie-v2 .ctp-clock-options button {position:absolute;top:123px;left:50%;width:44px;min-height:44px;background:#263f31;color:#fffaf0;border:1px solid #fbefd979;border-radius:50%;font-size:16px;font-weight:800;transform:translate(-50%,-50%) translate(var(--clock-x),var(--clock-y));padding:0}
+    #caddie-v2 .ctp-clock-ball {position:absolute;top:231px;left:0;right:0;font-size:14px;color:#f3ebd6}
+    #caddie-v2 .clock-toggle {justify-self:start;padding:4px 10px}
+    #caddie-v2 .ctp-manual {margin:10px 0}
+    #caddie-v2 .ctp-manual > div {display:flex;gap:8px;margin-top:4px}
+    #caddie-v2 .ctp-manual input {min-width:0;width:100%}
+    #caddie-v2 [data-clock-hour="1"]{--clock-x:42px;--clock-y:-73px}
+    #caddie-v2 [data-clock-hour="2"]{--clock-x:73px;--clock-y:-42px}
+    #caddie-v2 [data-clock-hour="3"]{--clock-x:84px;--clock-y:0px}
+    #caddie-v2 [data-clock-hour="4"]{--clock-x:73px;--clock-y:42px}
+    #caddie-v2 [data-clock-hour="5"]{--clock-x:42px;--clock-y:73px}
+    #caddie-v2 [data-clock-hour="6"]{--clock-x:0px;--clock-y:84px}
+    #caddie-v2 [data-clock-hour="7"]{--clock-x:-42px;--clock-y:73px}
+    #caddie-v2 [data-clock-hour="8"]{--clock-x:-73px;--clock-y:42px}
+    #caddie-v2 [data-clock-hour="9"]{--clock-x:-84px;--clock-y:0px}
+    #caddie-v2 [data-clock-hour="10"]{--clock-x:-73px;--clock-y:-42px}
+    #caddie-v2 [data-clock-hour="11"]{--clock-x:-42px;--clock-y:-73px}
+    #caddie-v2 [data-clock-hour="12"]{--clock-x:0px;--clock-y:-84px}
     #caddie-v2 .ctp-slope-row button {min-height:49px;flex-direction:column;gap:1px;font-size:clamp(11px,3.55cqi,14px);line-height:1.12}
     #caddie-v2 .ctp-slope-row small {font-size:12px;font-weight:600;color:#45594c}
     #caddie-v2 .ctp-slope-row button[aria-pressed="true"] small {color:#e5eadc}
@@ -1001,6 +962,15 @@
     #caddie-v2 .field-log form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
     #caddie-v2 .field-log label {display:grid;gap:4px;font-size:13px;font-weight:700}
     #caddie-v2 .field-log select {width:100%;min-height:44px;background:#fffaf0;border:1px solid var(--rule);border-radius:7px;padding:0 5px;font-size:16px}
+    #caddie-v2 .field-log input[type="number"], #caddie-v2 .ctp-manual input, #caddie-v2 .ctp-manual select {min-height:44px;background:#fffaf0;border:1px solid var(--rule);border-radius:7px;padding:0 5px;font-size:16px}
+    #caddie-v2 .field-log .field-check {display:flex;align-items:center;margin-top:8px}
+    #caddie-v2 #ctp-log-history {padding-left:22px;font-size:14px}
+    #caddie-v2 #ctp-log-history li {margin-bottom:6px}
+    #caddie-v2 #ctp-log-date {margin-top:4px}
+    #caddie-v2 #ctp-log-attachments button {margin:4px}
+    #caddie-v2 .offline-status {margin:8px 15px 12px;color:var(--secondary-ink);font-size:13px}
+    #caddie-v2 .offline-status button {margin-left:6px}
+
     #caddie-v2 #ctp-log-add {grid-column:1/-1;background:var(--deep-green);color:#fffaf0}
     #caddie-v2 #ctp-log-status,#caddie-v2 #ctp-log-history {font:500 13px/1.45 var(--body-face);color:var(--secondary-ink)}
     #caddie-v2 #ctp-log-status {padding:6px 0}
@@ -1027,6 +997,7 @@
 <footer style="text-align:center;margin:1rem auto 1.5rem;font:600 .875rem system-ui">
   <a href="./legacy-scorecard.html" style="color:#284b39">Open classic scorecard and double breakers</a>
 </footer>
-<script src="./register-service-worker.js" defer></script>
+<p class="offline-status" style="text-align:center"><span id="ctp-offline-status" role="status">Checking offline setup…</span> <button type="button" id="ctp-offline-update" hidden>Update app</button></p>
+<script src="./register-service-worker.js?v=5" defer></script>
 </body>
 </html>

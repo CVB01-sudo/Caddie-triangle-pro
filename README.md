@@ -8,15 +8,26 @@ in the browser — no backend, data is stored locally on the device.
 
 On `ios-beta`, open `index.html` for the reviewed Quick Read and Practice build.
 Use **New putt** to clear the read while keeping green conditions. Confirm an
-aim spot before recording the start line and finish in the Practice log.
+aim spot before recording the start line, leave, and miss side in the Practice
+log. Confirmed drafts and optional media save locally. Log or discard the
+draft before starting another putt. Use **Practice day** to revisit an earlier
+session, **Save log JSON** for calibration, or **Prepare ZIP with media** to
+save a bundle of that day's log and attachments.
 
 **Open classic scorecard and double breakers** leads to `legacy-scorecard.html`,
 where existing round data and the original export format are still available.
-Practice logs use separate browser storage and are not inputs to the classic
-calibration tool.
+The first launch imports older beta logs from the same browser and origin.
+Quick Read and classic calibration are analyzed separately. For Quick Read,
+use repeat putts with a marked start, confirm your start and pace, and enter
+the sideways miss in inches as the ball passes the cup. Unmeasured and
+manual-aim reads remain in history and are skipped during calibration.
+Run `npm run calibrate -- <export.json>` to analyze the measurements.
 
 Run `python3 -m http.server 8080` from this folder for a local browser preview.
-Visit `http://localhost:8080/` before switching offline to test the cached app.
+Visit `http://localhost:8080/` and wait for **Ready for offline use** before
+switching offline. Keep the app on the same origin for access to existing logs.
+When a Home Screen update is ready, use **Update app** to switch releases.
+Bump the shell release and versioned asset URLs together when updating beta assets.
 On an iPhone, serve the branch at an HTTPS URL for Home Screen installation.
 The production Pages branch can remain `main` while this work is reviewed.
 
