@@ -134,14 +134,11 @@ version on next launch.
 
 ## iPhone field capture
 
-In Quick Read, optionally use **Phone level** before confirming the spot.
-Place the phone screen-up in portrait, with the top towards the cup. Zero on a
-known level surface, then enable the level again on the green and freeze a
-steady reading. The level is a single-point estimate. It is saved alongside
-the visual estimate and never changes the aim inputs automatically.
+Enter the side slope, low side, and grade manually in Quick Read. Confirm
+your spot to save the read before putting.
 
 Open **Practice log** after the putt. Add an optional photo and short clip
 (up to 40 MB combined) and record the outcome. Attachments stay in local browser
 storage. Export the day's JSON and save the individual attachments before
-clearing site data or changing devices. Camera behavior and motion permissions
-depend on the browser. Verify both on an iPhone before a field session.
+clearing site data or changing devices. Camera behavior depends on the browser. Verify it on an iPhone before a
+field session.

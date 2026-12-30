@@ -218,16 +218,6 @@
             </div>
           </div>
         </div>
-        <details id="ctp-level-panel" class="field-log">
-          <summary>Phone level</summary>
-          <p class="field-help">Practice only. Lay the phone screen-up with its top edge toward the cup. Zero it on a known level surface first for better readings.</p>
-          <div class="field-buttons">
-            <button type="button" id="ctp-level-start">Enable level</button>
-            <button type="button" id="ctp-level-zero" disabled>Zero here</button>
-            <button type="button" id="ctp-level-save" disabled>Freeze reading</button>
-          </div>
-          <p id="ctp-level-status" class="field-help" aria-live="polite">Optional. Keep your visual read as a separate entry.</p>
-        </details>
         <div class="ctp-actions">
           <button type="button" id="ctp-new">New putt</button>
           <button type="button" class="ctp-main" id="ctp-confirm" aria-pressed="false">Confirm your spot</button>
@@ -508,7 +498,6 @@
     if (button.id === 'ctp-new') {
       Object.assign(read, {steps: null, slope: null, side: null, grade: null})
       distanceInput.value = ''
-      fieldCapture.resetLevel()
       updateRead(false)
       return
     }
@@ -519,8 +508,7 @@
         ...read,
         distanceFt: feet(read),
         signedAimInches: result.aim,
-        capped: result.capped,
-        level: fieldCapture.getReading()
+        capped: result.capped
       }
       pendingPutt = confirmedRead
       el('log-form').reset()
@@ -1030,8 +1018,8 @@
     #caddie-v2 .ctp-green:has(.ctp-drawing[hidden]):not(:has(.ctp-clock:not([hidden]))) {padding-bottom:18px}
     #caddie-v2 #ctp-log-read {font-size:13px;color:var(--secondary-ink);margin-bottom:8px}
     #caddie-v2 .field-help {color:var(--secondary-ink);font-size:13px;margin:4px 0 8px}
-    #caddie-v2 .field-buttons, #caddie-v2 #ctp-log-media {display:flex;flex-wrap:wrap;gap:6px}
-    #caddie-v2 .field-buttons button, #caddie-v2 #ctp-log-media button, #caddie-v2 #ctp-log-export {background:var(--sand);color:var(--deep-green);font-size:13px}
+    #caddie-v2 #ctp-log-media {display:flex;flex-wrap:wrap;gap:6px}
+    #caddie-v2 #ctp-log-media button, #caddie-v2 #ctp-log-export {background:var(--sand);color:var(--deep-green);font-size:13px}
     #caddie-v2 .field-full {grid-column:1/-1}
     #caddie-v2 .field-log input[type="file"] {width:100%;min-width:0;max-width:100%;padding:8px 0;font:inherit}
     #caddie-v2 #ctp-log-export {margin-top:6px}
