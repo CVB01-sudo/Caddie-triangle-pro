@@ -218,6 +218,16 @@
             </div>
           </div>
         </div>
+        <details id="ctp-level-panel" class="field-log">
+          <summary>Phone level</summary>
+          <p class="field-help">Practice only. Lay the phone screen-up with its top edge toward the cup. Zero it on a known level surface first for better readings.</p>
+          <div class="field-buttons">
+            <button type="button" id="ctp-level-start">Enable level</button>
+            <button type="button" id="ctp-level-zero" disabled>Zero here</button>
+            <button type="button" id="ctp-level-save" disabled>Freeze reading</button>
+          </div>
+          <p id="ctp-level-status" class="field-help" aria-live="polite">Optional. Keep your visual read as a separate entry.</p>
+        </details>
         <div class="ctp-actions">
           <button type="button" id="ctp-new">New putt</button>
           <button type="button" class="ctp-main" id="ctp-confirm" aria-pressed="false">Confirm your spot</button>
@@ -233,15 +243,21 @@
             <label>Finish<select id="ctp-log-finish" required>
               <option value="">Choose outcome</option><option>Made</option><option>Short</option><option>Long</option><option>Hole-high, low side</option><option>Hole-high, high side</option><option>Other</option>
             </select></label>
+            <label>Photo <input type="file" id="ctp-photo" accept="image/*" capture="environment"></label>
+            <label>Video <input type="file" id="ctp-video" accept="video/*" capture="environment"></label>
+            <p class="field-help field-full">Optional. Aim for one photo and a 5–10 second clip. 40 MB combined.</p>
             <button type="button" id="ctp-log-add">Log putt</button>
           </form>
           <div id="ctp-log-status" aria-live="polite"></div>
           <pre id="ctp-log-history" aria-label="Today's practice results" hidden></pre>
+          <div id="ctp-log-media"></div>
+          <button type="button" id="ctp-log-export" hidden>Export today’s log (JSON)</button>
         </details>
       </div>
     </div>
   </section>
 </div>
+<script src="./field-capture.js"></script>
 <script>
 (() => {
   const root=document.getElementById('ctp-practice')
@@ -256,6 +272,8 @@
   const gradeName=['Uphill','Level','Downhill'], speedName=['8','10','12','13+'], grainName=['With','Across','Against'], paceName=['Die it','Normal','Firm']
   const read = {steps: null, slope: null, side: null, grade: null, speed: 1, grain: 1, pace: 1}
   const distanceInput = el('steps')
+  const fieldCapture = window.CaddieFieldCapture
+  let savingPutt = false
   const proximityBands = [[6, 8, .65, .75], [10, 12, .75, .85], [15, 18, .85, 1]]
   let confirmedRead = null
   let pendingPutt = null
@@ -428,7 +446,7 @@
     put('confirm', confirmedRead ? 'Spot confirmed' : pendingPutt ? 'Confirm new spot' : 'Confirm your spot')
     put('confirm-note', confirmedRead ? 'Match the gold marker to a spot from behind the ball.' : '')
     show('confirm-note', Boolean(confirmedRead))
-    el('log-add').disabled = !pendingPutt
+    el('log-add').disabled = !pendingPutt || savingPutt
     put('log-read', pendingPutt
       ? 'Confirmed · ' + fmt(pendingPutt.distanceFt) + ' ft · ' + target(pendingPutt.signedAimInches)
       : 'Confirm your spot before hitting the putt to save the read.')
@@ -490,6 +508,7 @@
     if (button.id === 'ctp-new') {
       Object.assign(read, {steps: null, slope: null, side: null, grade: null})
       distanceInput.value = ''
+      fieldCapture.resetLevel()
       updateRead(false)
       return
     }
@@ -500,7 +519,8 @@
         ...read,
         distanceFt: feet(read),
         signedAimInches: result.aim,
-        capped: result.capped
+        capped: result.capped,
+        level: fieldCapture.getReading()
       }
       pendingPutt = confirmedRead
       el('log-form').reset()
@@ -528,25 +548,62 @@
     put('log-count', records.length + ' today')
     show('log-history', records.length > 0)
     put('log-history', records.map(record => record.summary).join('\n'))
+    show('log-export', records.length > 0)
+    el('log-media').replaceChildren()
+    records.forEach((record, index) => {
+      if (!Array.isArray(record.media)) return
+      record.media.forEach((attachment, fileIndex) => {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.textContent = 'Putt ' + (index + 1) + ' · Save ' + attachment.kind
+        button.addEventListener('click', () => {
+          fieldCapture.downloadMedia(record.id, fileIndex).catch(error => {
+            put('log-status', error?.message || 'Could not open the attachment.')
+          })
+        })
+        el('log-media').append(button)
+      })
+    })
     put('log-status', message || (persistent ? 'Saved in this browser' : 'Keep this preview open to retain the log.'))
   }
-  el('log-add').addEventListener('click', () => {
+  el('log-export').addEventListener('click', () => {
+    const json = JSON.stringify({date: day, version: 2, putts: records}, null, 2)
+    fieldCapture.download(new Blob([json], {type: 'application/json'}), 'caddie-practice-' + day + '.json')
+  })
+  el('log-add').addEventListener('click', async () => {
     if (!el('log-finish').reportValidity()) return
     const finish = el('log-finish').value
-    if (!pendingPutt || !finish) return
+    if (!pendingPutt || !finish || savingPutt) return
+    const snapshot = pendingPutt
+    const id = crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2)
     const start = el('log-start').value || 'Start unsure'
+    savingPutt = true
+    el('log-add').disabled = true
+    let media
+    try {
+      media = await fieldCapture.storeMedia(id)
+    } catch (error) {
+      savingPutt = false
+      quick()
+      put('log-status', error?.message || 'Could not save media. Retry or clear the attachment and log the putt.')
+      return
+    }
+    savingPutt = false
     records.push({
-      ...pendingPutt,
+      ...snapshot, id, media,
+      loggedAt: new Date().toISOString(),
       start, finish,
-      summary: fmt(pendingPutt.distanceFt) + ' ft · ' + target(pendingPutt.signedAimInches) + ' · ' + start + ' · ' + finish
+      summary: fmt(snapshot.distanceFt) + ' ft · ' + target(snapshot.signedAimInches) + ' · ' + start + ' · ' + finish
     })
-    pendingPutt = null
-    confirmedRead = null
+    if (pendingPutt === snapshot) {
+      pendingPutt = null
+      if (confirmedRead === snapshot) confirmedRead = null
+      el('log-form').reset()
+    }
     if (persistent) {
       try { localStorage.setItem(storageKey, JSON.stringify(records)) }
       catch { persistent = false }
     }
-    el('log-form').reset()
     quick()
     refreshLog(persistent ? 'Putt saved in this browser.' : 'Putt logged. Keep this preview open to retain it.')
   })
@@ -978,6 +1035,12 @@
     #caddie-v2 .ctp-confidence {color:#ffe2a3;font-size:13px;margin:5px auto 0}
     #caddie-v2 .ctp-green:has(.ctp-drawing[hidden]):not(:has(.ctp-clock:not([hidden]))) {padding-bottom:18px}
     #caddie-v2 #ctp-log-read {font-size:13px;color:var(--secondary-ink);margin-bottom:8px}
+    #caddie-v2 .field-help {color:var(--secondary-ink);font-size:13px;margin:4px 0 8px}
+    #caddie-v2 .field-buttons, #caddie-v2 #ctp-log-media {display:flex;flex-wrap:wrap;gap:6px}
+    #caddie-v2 .field-buttons button, #caddie-v2 #ctp-log-media button, #caddie-v2 #ctp-log-export {background:var(--sand);color:var(--deep-green);font-size:13px}
+    #caddie-v2 .field-full {grid-column:1/-1}
+    #caddie-v2 .field-log input[type="file"] {width:100%;min-width:0;max-width:100%;padding:8px 0;font:inherit}
+    #caddie-v2 #ctp-log-export {margin-top:6px}
   </style>
 <footer style="text-align:center;margin:1rem auto 1.5rem;font:600 .875rem system-ui">
   <a href="./legacy-scorecard.html" style="color:#284b39">Open classic scorecard and double breakers</a>
